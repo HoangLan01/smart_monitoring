@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    {% set temp_url = url_for('sc.choice') %}
+    <hr>
+    <small style="margin-left: 50px;"><a href="{{ temp_url }}"><i class="fa fa-plus" style="font-size:12px;color:blue"></i></small> <span style="padding-right: 150px;"> a Request Form</span></a>
+    {% if o_items|length > 0 %}
+      {{o_items[0].get_status_line()|safe}}
+    {% endif %}
+    <hr>
+  </div>
+    <div class="col-md-12">
+        <table id="example" class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>code</th>
+                <th>note</th>
+                <th>request_date</th>
+                <th>sc_contact_id</th>
+                <th>sc_request_type_id</th>
+                <th>sc_unit_id</th>
+                <th>sc_project_id</th>
+                <th>sc_contract_id</th>
+                <th>sc_warehouse_id</th>
+                <th>state</th>
+                <th>Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_items %}
+              {% set temp_url = url_for(edit_url, id=o_item.id) %}
+              <tr>
+                <td>{{o_item.id}}</td>
+                <td>{{o_item.code}}<br>
+                  {% set pars = '2/'+o_item.id|string %}
+                  <img loading="lazy" src="{{ url_for('sc.qrcode', pars = pars ) }}" style="background-size:cover; background-position: center;border: 1px solid #bbb;max-width: 150px;"/>
+                </td>
+                <td>{{o_item.note}}</td>
+                <td>{{o_item.request_date}}</td>
+                <td>{{o_item.sc_contact.fullname}}</td>
+                <td>{{o_item.sc_request_type.name}} <br>&nbsp;&RightArrow;&nbsp;<a href="{{url_for('sc.requestform', id = o_item.id)}}?action=download" download="request_form_{{o_item.id}}.docx"> <i class="fa fa-print"></i></a><br>
+                  {% for x_item in o_item.sc_warehouse_inout_codes %}
+                      <span><hr>code: <a href="{{ url_for('sc.warehouseinoutcode', rq_id = o_item.id, id = x_item.id) }}">{{x_item.code}} &RightArrow; {{x_item.sc_request_form_items.count()}} items</a></span>
+                      <br>&nbsp;&RightArrow;&nbsp;<a href="{{url_for('sc.warehouseinoutcode', rq_id = o_item.id, id = x_item.id)}}?action=download" download="XNK_{{o_item.id}}.docx"> <i class="fa fa-print"></i></a>
+                  {% endfor %}
+                  {% set i_count =o_item.sc_request_form_items.filter_by(sc_warehouse_inout_code_id=None).count() %}
+                  {% if i_count >0 %}
+                  <br><span style="color: red;">{{o_item.sc_request_form_items.filter_by(sc_warehouse_inout_code_id=None).count()}} item(s) not ready</span><br>
+                  {% endif %}
+                  <hr>
+                      {% if o_item.state == 4 %}
+                          <small><a href="{{ url_for('sc.warehouseinoutcode', rq_id = o_item.id, id = 0) }}"><i class="fa fa-plus" style="font-size:12px;color:green"></i></small> add more in/out code</a>
+                      {% endif %}
+                </td>
+                <td>{{o_item.sc_unit.name}}</td>
+                <td>{{o_item.sc_project.name}}</td>
+                <td>{{o_item.sc_contract.code}}</td>
+                <td>{{o_item.sc_warehouse.name}}<br>
+                  {% for i_item in o_item.sc_request_form_items %}
+                    {% if not i_item.sc_warehouse_inout_code_id %}
+                      <span style="color: red;">&RightArrow;&nbsp;
+                    {% else%}
+                    <span>&RightArrow;&nbsp;
+                    {% endif %}
+                  
+                    {{i_item.id}}-[{{i_item.label}}]-{{i_item.pn_model}}-{{i_item.quantity}}
+
+                    </span><br>
+                  {% endfor %}
+                </td>
+                <td style="width: 15%;">{{o_item.arrow() |safe()}}</td>
+                <td><a href="{{ temp_url }}">edit</a></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+                {{ pagination.links }}
+            </nav>
+        </div>
+</div>
+
+{% endblock %}

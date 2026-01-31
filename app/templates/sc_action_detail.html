@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block head %}
+{{ super() }}
+<script src="https://js.api.here.com/v3/3.1/mapsjs-core.js" type="text/javascript" charset="utf-8"></script>
+<script src="https://js.api.here.com/v3/3.1/mapsjs-service.js" type="text/javascript" charset="utf-8"></script>
+<script src="https://js.api.here.com/v3/3.1/mapsjs-ui.js" type="text/javascript" charset="utf-8"></script>
+<script type="text/javascript" src="https://js.api.here.com/v3/3.1/mapsjs-mapevents.js"></script>
+<script type="text/javascript" src="{{ url_for('static', filename='js/city.js') }}"></script>
+<link rel="stylesheet" type="text/css" href="https://js.api.here.com/v3/3.1/mapsjs-ui.css" />
+{% endblock %}
+
+{% block app_content %}
+<div class="row" style="margin: 0;">
+    <div class="col-md-12">
+        <div>
+            <h4>Tác động</h4>
+            <form action="" method="post" enctype="multipart/form-data">
+                {{ wtf.form_errors(form, hiddens="only") }}
+                <div class="row">
+                    <div class="col col-md-6">
+                        {{ wtf.form_field(form.action_type, class="form-control form-control-sm") }}
+                    </div>
+                    <div class="col col-md-6">
+                        {{ wtf.form_field(form.action_date, class="form-control form-control-sm", type='date') }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col col-md-6">
+                        {{ wtf.form_field(form.title, class="form-control form-control-sm") }}
+                    </div>
+                    <div class="col col-md-6">
+                    </div>
+                </div>
+                {{ wtf.form_field(form.content, class="form-control form-control-sm") }}
+                <div class="row">
+                    
+                    <div class="col col-md-6">
+                        {{ wtf.form_field(form.sc_inf_id, class="form-control form-control-sm") }}
+                    </div>
+                </div>
+                {% include '_form_image.html' %}
+                <div class="form-group">
+                    {{ wtf.form_field(form.update, class='btn btn-success btn-sm') }}
+<!--                    {{ wtf.form_field(form.search, class='btn btn-success btn-sm') }}-->
+                    <a href="{{ url_for('sc.sc_action', action_id=0) }}" style="color: white !important" type="button" class="btn btn-success btn-sm">Thêm</a>
+                </div>
+            </form>
+        </div>_
+    </div>
+        <div class="col-md-12">
+        <h4>Danh sách tác động</h4>
+        <div>
+            <table class="table" style="width: 100%;">
+                <thead>
+                    <tr>
+                        <th>Tiêu đề</th>
+                        <th>Loại</th>
+                        <th>Ngày tác động</th>
+                        <th>Tuyến</th>
+                        <th>Thiết bị</th>
+                        <th>Nội dung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for map_action in items %}
+                    <tr>
+                        <td><a href="{{ url_for('sc.sc_action', action_id=sc_action.id, page=page) }}">{{ sc_action.title }}</a></td>
+                        <td><a href="{{ url_for('sc.sc_action', action_id=sc_action.id, page=page) }}">{{ sc_action.action_type }}</a></td>
+                        <td><a href="{{ url_for('sc.sc_action', action_id=sc_action.id, page=page) }}">{{ sc_action.action_date }}</a></td>
+                        <td><a href="{{ url_for('sc.sc_action', action_id=sc_action.id, page=page) }}">{{ sc_action.map_link.code }}</a></td>
+                        <td><a href="{{ url_for('sc.sc_action', action_id=sc_action.id, page=page) }}">{{ sc_action.map_inf.code }}</a></td>
+                        <td><a href="{{ url_for('sc.sc_action', action_id=sc_action.id, page=page) }}">{{ sc_action.content }}</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/upload_images.js') }}" type="text/javascript" charset="utf-8"></script>
+<script>
+    window.onload = function () {
+    }
+</script>
+<style>
+    .H_ib_body {
+        bottom: 40px;
+    }
+    .H_ib_tail {
+        margin: -50px -10px;
+    }
+</style>
+{% endblock %}

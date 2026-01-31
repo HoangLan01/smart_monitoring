@@ -1,0 +1,43 @@
+<div class="media">
+    <img src="{{ member.avatar(128) }}" width="60" height="60" class="mr-3 mt-3 rounded-circle"
+    style="width:60px;margin-left:15px;">
+    <div class="media-body">
+        <h5 style="padding-top: 25px;">Username {{ member.username }}! <a href="{{ url_for('auth.send_message', recipient=member.username) }}"><span class="badge badge-success">send message&nbsp;<i class='fas fa-angle-right'></i></span></a></h5>
+        <p>
+            <table class="table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>FullName</th>
+                    <th>Email</th>
+                    <th>Emp code</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{{ member.id }} <a href="{{ url_for('auth.member', user_id=member.id) }}"><span class="badge badge-light">Edit&nbsp;<i class='fas fa-angle-right'></i></span></a></td>
+                    <td>{{ member.fullname }}</td>
+                    <td>{{ member.email }}</td>
+                    <td>{{ member.emp_code }}</td>
+                    <td>{% if member.department %}
+                        <a href="{{ url_for('auth.department', department_id=member.department_id) }}">
+                            Department: {{ member.department.name }} ({{ member.department.members.count() }} member(s))
+                        </a>
+                        {% else %}
+                        No department
+                        {% endif %}</td>
+                    <td>{% if member.role_id %}
+                        Role: {{ member.role.name }}
+                        {% else %}
+                        No role
+                        {% endif %}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+        </p>
+    </div>
+  </div>
+

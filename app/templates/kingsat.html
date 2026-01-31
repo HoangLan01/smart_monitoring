@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block scripts %}
+{{super()}}
+{% endblock %}
+{% block content %}
+<div class="container-fluid" style="padding-top: 70px;">
+    <div class="row">
+        <div class="col-sm-3">
+            <div class="col-md-12">
+                <div class="container" style="padding-top: 5px;">
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-info" role="alert">{{ message }}</div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+                {# application content needs to be provided in the app_content block #}
+                {% block app_content %}{% endblock %}
+                </div>
+            </div>
+            <div class="col-md-12">
+                <h4>Kingsat</h4>
+            </div>
+            <div class="row" id="camera_liveupdate" style="overflow:scroll; height:80vh;">
+                {% if current_user.is_authenticated %}
+                {% for u32_DrvID, items in LastInfors.items() %}
+                    <h4>{{u32_DrvID}}</h4>
+                    {% for item in items%}
+                    <div class="col-md-12">
+                        <script>
+                            function myFunction_{{item['id']}}() {
+                                var lt = String({{item['lat']}});
+                                var lg = String({{item['lon']}});
+                                var kingsat_{{item['id']}} = L.marker([parseFloat(lt), parseFloat(lg)]).addTo(map).bindPopup("<b>{{u32_DrvID}}</b><br>{{ item['id']}}");
+                                map.panTo(new L.LatLng(lt, lg));
+                            }
+                        </script>
+                        <br>
+                            <b>{{ item['decode']['UTCtime'] }}</b>
+                            <button onclick="myFunction_{{item['id']}}()">GPS_{{item['id']}}</button>
+                        <br>
+                    </div>
+                    {% endfor%}
+                    <hr>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div class="col-md-12">
+                <textarea id="live_update" style="display: none;">{{ url_for('live_update') }}</textarea>
+            </div>
+        </div>
+        <div class="col-sm-9">
+            <h5>MAP</h5>
+            <div id="map" style="min-height: 80vh; height: 100%;"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="stylesheet" href="{{url_for('static', filename='leaflet/leaflet.css')}}">
+{% endblock %}
+

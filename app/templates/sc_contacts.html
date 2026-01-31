@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <table id="example" class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>fullname</th>
+                <th>email</th>
+                <th>phone</th>
+                <th>address</th>
+                <th>sc_contract_id</th>
+                <th>sc_ship_id</th>
+                <th>sc_member_id</th>
+                <th>sc_unit_id</th>
+                <th>Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_items %}
+              {% set temp_url = url_for(edit_url, id=o_item.id) %}
+              <tr>
+                <td>{{o_item.id}}</td>
+                <td>{{o_item.fullname}}</td>
+                <td>{{o_item.email}}</td>
+                <td>{{o_item.phone}}</td>
+                <td>{{o_item.address}}</td>
+                <td>{{o_item.sc_contract.code}}</td>
+                <td>{{o_item.sc_ship.ship_name}}</td>
+                <td>{{o_item.scmember.fullname}}</td>
+                <td>
+                  {% if o_item.sc_unit %}
+                  <a href="{{ url_for('sc.unit',id =o_item.sc_unit.id ) }}">{{o_item.sc_unit.name}}</a><br>
+                    <small>Member(s): 
+                    {% for m in o_item.sc_unit.sc_contacts%}
+                    <span><br>&nbsp;&rightarrow;&nbsp;{{m.fullname}}</span>
+                    {% endfor %}
+                    </small>
+                  {% endif %}
+
+                </td>
+                <td><a href="{{ temp_url }}">edit</a></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-12">
+          <p>
+              Add new Contact?
+              {% set temp_url = url_for(edit_url, id=0) %}
+              <a href="{{ temp_url }}">Click to Add It</a></p>
+          <p>
+      </div>
+        <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+                {{ pagination.links }}
+            </nav>
+        </div>
+</div>
+
+{% endblock %}

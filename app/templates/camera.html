@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+{% import "bootstrap/utils.html" as util %}
+{% block html_attribs %} lang="en"{% endblock %}
+{% block metas %}
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+{% endblock %}
+{% block title %}Face ID{% endblock %}
+{% block styles %}
+{{super()}}
+<link href="{{url_for('static', filename='vxgplayer/vxgplayer.css')}}" rel="stylesheet"/>
+<link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+<link rel="stylesheet" href="{{url_for('static', filename='custom.css')}}">
+{% endblock %}
+{% block scripts %}
+{{super()}}
+<script type="text/javascript" src="{{url_for('static', filename='vxgplayer/vxgplayer.js')}}"></script>
+<script src="{{url_for('static', filename='vxgplayer/highlight.min.js')}}"></script>
+<script src="{{url_for('static', filename='js/camera.js')}}"></script>
+{% endblock %}
+{% block content %}
+
+<div class="container" style="padding-top:30px; min-height: 800px;">
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="row">
+              <div class="col-sm-12">
+                <h2>Status</h2>
+                <p> List of recent:</p>
+                <div id="feedback-box"></div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="" id="face_repeat">
+
+                </div>
+              </div>
+            </div>
+            <!-- <div id="feedback-log">OK</div> -->
+        </div>
+        <div class="col-sm-8">
+            <h2>Camera
+                <button type="button" class="btn btn-outline-light" onclick="addCamera();" style="color: #73879C; display: none;">(+)</button>
+            </h2>
+            <div class="row">
+                <div class="col-sm-12" id="basic" style="text-align:center;">
+                    <!-- <video class="videostream" autoplay></video> -->
+                    <div id="screenshot" style="margin-bottom: 20px;">
+                        <img id="screenshot-img">
+                    </div>
+                    <p>
+                        <button class="capture-button btn btn-secondary">Capture video</button>
+                        <button id="stop-button"  class="btn btn-secondary" style="display: none;">Stop</button>
+                        <button id="screenshot-button" class="btn btn-secondary">Screenshot</button>
+                        <button id="cssfilters-apply" class="btn btn-secondary">CSS Filters</button>
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3" style="padding-top: 10px; padding-bottom: 0px;">
+                    <div id="screenshot0" style="text-align:center;">
+                        <img id="screenshot0-img" style="width:100%;">
+                    </div>
+                </div>
+                <div class="col-sm-3" style="padding-top: 10px; padding-bottom: 0px;">
+                    <div id="screenshot1" style="text-align:center;">
+                        <img id="screenshot1-img" style="width:100%;">
+                    </div>
+                </div>
+                <div class="col-sm-3" style="padding-top: 10px; padding-bottom: 0px;">
+                    <div id="screenshot2" style="text-align:center;">
+                        <img id="screenshot2-img" style="width:100%;">
+                    </div>
+                </div>
+                <div class="col-sm-3" id="basic" style="padding-top: 10px; margin-bottom: 10px; background-color: #117a8b;">
+                    <video class="videostream" autoplay></video>
+                    <!-- <div id="screenshot" style="text-align:center;">
+                        <img id="screenshot-img">
+                    </div> -->
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12" id="camera1">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-4" id="camera2"></div>
+                <div class="col-sm-4" id="camera3"></div>
+                <div class="col-sm-4" id="camera4"></div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 board" id="faceid_infor">broadcast information</div>
+            </div>
+            <div class="row board">
+                <div class="col-sm-3 cam_rm" id="cam_rm_1"><img width="100%"></div>
+                <div class="col-sm-3 cam_rm" id="cam_rm_2"><img width="100%"></div>
+                <div class="col-sm-3 cam_rm" id="cam_rm_3"><img width="100%"></div>
+                <div class="col-sm-3 cam_rm" id="cam_rm_4"><img width="100%"></div>
+                <style>
+                    .cam_rm {
+                        padding: 2.5px;
+                        min-height:40px;
+                    }
+                    .cam_rm img{
+                        width: 100%;
+                        height: 90px;
+                    }
+                </style>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" style="margin-top:30px; display: none;">
+    <audio controls id="FaceIDAudioNotify">
+        <source src="{{url_for('static', filename='sounds/short_notification.mp3')}}" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <br>
+    <audio controls id="FaceIDAudioUnkown">
+        <source src="{{url_for('static', filename='sounds/beep_beep_car_alarm.mp3')}}" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <br>
+    <audio controls id="FaceIDaddVideo">
+        <source src="{{url_for('static', filename='sounds/apple_bubble.mp3')}}" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <br>
+    <audio controls id="CameraShot">
+        <source src="{{url_for('static', filename='sounds/camera.mp3')}}" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button onclick="playAudio()" type="button">Play Audio</button>
+</div>
+<textarea id="queue" style="display: none;">{{ url_for('queue') }}</textarea>
+<textarea id="check-in" style="display: none;">{{ url_for('check_in') }}</textarea>
+<textarea id="cam-remote" style="display: none;">{{ url_for('cam_remote') }}</textarea>
+
+<div class="jumbotron text-center" style="margin-bottom:0">
+    <p>Footer</p>
+</div>
+{% endblock %}
+
+
+{% block head %}
+{{super()}}
+{% endblock %}

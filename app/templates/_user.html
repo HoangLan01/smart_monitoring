@@ -1,0 +1,33 @@
+<table class="table table-hover">
+    <tr>
+        <td width="70px">
+            <a href="">
+                <img src="{{ member.avatar(70) }}" width="100" height="100"/>
+            </a>
+        </td>
+        <td><a href="">
+            username: {{ member.username }}</a>
+            <br>
+            email: {{ member.email }}
+            <br>
+            {% if member.department %}
+            <a href="">
+                Department: {{ member.department.name }} ({{ member.department.members.count() }} member(s))
+            </a>
+            {% else %}
+            No department
+            {% endif %}
+            <br>
+            {% if member.role_id %}
+            Role: {{ member.role.name }}
+            {% else %}
+            No role
+            {% endif %}
+            <br>
+            <Span style="color:red">
+                No photo in database. <a href="{{ url_for('upload', user_id=member.id) }}" class="alert-link">Add photo</a>.
+            </Span>
+
+        </td>
+    </tr>
+</table>

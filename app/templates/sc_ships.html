@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <table id="example" class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>Name</th>
+                <th>imo</th>
+                <th>mmsi</th>
+                <th>callsign</th>
+                <th>Register number</th>
+                <th>Ship owner</th>
+                <th>Captain</th>
+                <th>Seacom Box</th>
+                <th>Journeys</th>
+                <th>Contacts</th>
+                <th>Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_items %}
+              {% set temp_url = url_for(edit_url, id=o_item.id) %}
+              <tr>
+                <td>{{o_item.id}}</td>
+                <td>{{o_item.ship_name}}</td>
+                <td>{{o_item.imo}}</td>
+                <td>{{o_item.mmsi}}</td>
+                <td>{{o_item.callsign}}</td>
+                <td>{{o_item.register_number}}</td>
+                <td>
+                  {{o_item.sc_shipowner.full_name}}
+                  {% if o_item.sc_shipowner.scmember %}
+                  <span style="display: block;">Member <a href="{{url_for('sc.member',id=o_item.sc_shipowner.scmember.id)}}">{{o_item.sc_shipowner.scmember.username}}</a></span>
+                  {% endif %}
+                </td>
+                <td>{{o_item.sc_captain.full_name}}
+                  {% if o_item.sc_captain.scmember %}
+                  <span style="display: block;">Member <a href="{{url_for('sc.member',id=o_item.sc_captain.scmember.id)}}">{{o_item.sc_captain.scmember.username}}</a></span>
+                  {% endif %}
+                </td>
+                <td>
+                  
+                  {% for item in o_item.sc_boxs %}
+                  <span style="display: block;">box: <a href="{{url_for('sc.box',id=item.id)}}">{{item.seacom_id}}</a></span>
+                  {% if item.sc_telephone %}
+                  <span style="display: block;">&rarr; sn: <a href="{{url_for('sc.cdr',id=item.sc_telephone.id)}}">{{item.sc_telephone.telephone_number}}</a></span>
+                  {% endif %}
+                  {% endfor %}
+                </td>
+                <td>
+                  {% for item in o_item.sc_journeys %}
+                  <span style="display: block;">
+                    <a href="{{url_for('sc.journey',id=item.id)}}">
+                    {{item.journey_name}}
+                  </a>
+                  </span>
+
+                  {% endfor %}
+                </td>
+                <td>
+                  {% if o_item.sc_contacts.count() > 0 %}
+                    Contacts list:<br>
+                    {% for o_item2 in o_item.sc_contacts %}
+                    <span style="display: block;">&nbsp;-&nbsp;{{o_item2.fullname}} <a href="{{ url_for('sc.contact',id=o_item2.id) }}">&rarr;</a></span>
+                    {% endfor %}
+                  {% endif %}
+                </td>
+                <td><a href="{{ temp_url }}">edit</a></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-12">
+          <p>
+              Add new ship?
+              {% set temp_url = url_for(edit_url, id=0) %}
+              <a href="{{ temp_url }}">Click to Add It</a></p>
+          <p>
+      </div>
+        <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+                {{ pagination.links }}
+            </nav>
+        </div>
+</div>
+{% endblock %}

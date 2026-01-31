@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <table id="example" class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>Fullname</th>
+                <th>ID number</th>
+                <th>Contracts</th>
+                <th>Ships</th>
+                <th>Boxs</th>
+                <th>Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_items %}
+              {% set temp_url = url_for(edit_url, id=o_item.id) %}
+              <tr>
+                <td>{{o_item.id}}</td>
+                <td>{{ o_item.full_name }}</td>
+                <td> {{ o_item.id_number }} 
+                  <span class="badge badge-success">{{ o_item.sc_contracts.count() }}</span>
+                </td>
+                <td>
+                  {% for item in o_item.sc_contracts %}
+                  <span style="display: block;">Contract code: <a href="{{url_for('sc.contract',id=item.id)}}">{{item.code}}</a></span>
+                  {% endfor %}
+                </td>
+                <td>
+                  {% for item in o_item.sc_ships %}
+                  <span style="display: block;">Ship: <a href="{{url_for('sc.ship',id=item.id)}}">{{item.ship_name}}</a></span>
+                  <span style="display: block;">&rarr;&nbsp;Captain: <a href="{{url_for('sc.ship',id=item.id)}}">{{item.sc_captain.full_name}}</a></span>
+                  {% endfor %}
+                </td>
+                <td>
+                  {% for items in o_item.sc_ships %}
+                  {% for item in items.sc_boxs %}
+                  <span style="display: block;">Box: <a href="{{url_for('sc.box',id=item.id)}}">{{item.seacom_id}}</a></span>
+                  {% if item.sc_telephone !=None%}
+                  <span style="display: block;">&rarr;&nbsp;sn: <a href="{{url_for('sc.cdr',id=item.sc_telephone.id)}}">{{item.sc_telephone.telephone_number}}</a></span>
+                  {% endif %}
+                  {% endfor %}
+                  {% endfor %}
+
+                </td>
+                <td><a href="{{ temp_url }}">edit</a></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-12">
+          <p>
+              Add new company/ship owner?
+              {% set temp_url = url_for(edit_url, id=0) %}
+              <a href="{{ temp_url }}">Click to Add It</a></p>
+          <p>
+      </div>
+        <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+                {{ pagination.links }}
+            </nav>
+        </div>
+</div>
+
+{% endblock %}

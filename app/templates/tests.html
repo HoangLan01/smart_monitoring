@@ -1,0 +1,54 @@
+{% block app_content %}
+{% include '_buttons.html' %}
+
+<div class="row">
+    <div class="col-md-12">
+        <h4>
+            {% if caption %}{{ caption }}{% else %}Empty{% endif %}
+        </h4>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h5>MAP</h5>
+        <div id="map" style="min-height: 400px; height: 400px;"></div>
+    </div>
+    <!-- <div class="col-1" style="background-color: cadetblue; opacity: 0.1;"></div> -->
+</div>
+
+<div class="row py-3">
+    {% for o_item in o_items %}
+    {% set temp_url = url_for(edit_url, id=o_item.id) %}
+    <div class="col-4 col-md-2">
+        <div class="text-center">
+            <a href="{{ temp_url }}">
+                <span class="d-block">
+                    <i class="fa fa-circle" style="font-size:24px; color: {% if o_item.getLastInfor().status == 0 %}red{% else %}blue{% endif %};"></i>
+                </span>
+                <p class="text-center">
+                    <small><b>{{ o_item.ship_name }}</b></small>
+                    {% set sosON = o_item.sc_soss.filter_by(enable=True).count() %}
+                    {% if sosON == 1 %}
+                        {% set sos = sos_info[o_item.id] %}
+                        <span class="badge badge-pill badge-danger" data-toggle="tooltip" data-placement="top" title="Longitude: {{ sos.longitude }}, Latitude: {{ sos.latitude }}, Activation Date: {{ sos.activation_date }}">
+                            SOS&nbsp;<i class="fas fa-bell"></i>
+                        </span>
+                    {% else %}
+                        <span class="badge badge-pill badge-danger" style="visibility: hidden;">
+                            SOS&nbsp;<i class="fas fa-bell"></i>
+                        </span>
+                    {% endif %}
+                </p>
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    $(document).ready(function(){
+        $('[data-toggle="tooltip"]').tooltip(); 
+    });
+</script>
+{% endblock %}

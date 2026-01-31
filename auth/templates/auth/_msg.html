@@ -1,0 +1,37 @@
+
+  {% if current_user.id == post.author.id%}
+  <div class="media">
+    
+    <div class="media-body">
+        <h5 style="padding-top: 25px; text-align: right;"><a href="{{ url_for('auth.user', username=post.author.username) }}">
+            {{ post.author.username }}
+        </a>
+        says to <a href="{{ url_for('auth.user', username=post.recipient.username) }}">
+            {{ post.recipient.username }}
+        </a></h5>
+        <p style="text-align: right;">
+            {{ post.body }}
+        </p>
+    </div>
+    <img src="{{ post.author.avatar(128) }}" width="60" height="60" class="mr-3 mt-3 rounded-circle"
+    style="width:60px;margin-left:15px;">
+  </div>
+  {% else %}
+  <div class="media">
+    <img src="{{ post.author.avatar(128) }}" width="60" height="60" class="mr-3 mt-3 rounded-circle"
+    style="width:60px;margin-left:15px;">
+    <div class="media-body">
+        <h5 style="padding-top: 25px;"><a href="{{ url_for('auth.user', username=post.author.username) }}">
+            {{ post.author.username }}
+        </a>
+        says to <a href="{{ url_for('auth.user', username=post.recipient.username) }}">
+            {{ post.recipient.username }}
+        </a></h5>
+        <p>
+            {{ post.body }}
+        </p>
+    </div>
+  </div>
+  {% endif%}
+
+

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <table id="example" class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>telephone number</th>
+                <th>locked</th>
+                <th>aarenet_account</th>
+                <th>vessel/ship</th>
+                <th>belong to</th>
+                <th>Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_items %}
+              {% set temp_url = url_for(edit_url, id=o_item.id) %}
+              <tr>
+                <td>{{o_item.id}}</td>
+                <td>{{o_item.telephone_number}}</td>
+                <td>{{o_item.locked}}</td>
+                <td>{{o_item.sc_aarenet.acc_account}}</td>
+                <td>{{o_item.sc_ship.ship_name}}</td>
+                <td>
+                  <ul class="list-group">
+                    {% if o_item.sc_boxs.first() %}
+                    <li class="list-group-item">seacom box: {{o_item.sc_boxs.first().seacom_id}} </li>
+                    {% endif %}
+                    {% if o_item.sc_contract %}
+                    <li class="list-group-item">seacom box: {{o_item.sc_contract.code}} </li>
+                    {% endif %}
+                  </ul>
+                </td>
+                <td><a href="{{ temp_url }}">edit</a></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-12">
+          <p>
+              Add new telephone?
+              {% set temp_url = url_for(edit_url, id=0) %}
+              <a href="{{ temp_url }}">Click to Add It</a></p>
+          <p>
+      </div>
+        <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+                {{ pagination.links }}
+            </nav>
+        </div>
+</div>
+
+{% endblock %}

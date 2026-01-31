@@ -1,0 +1,76 @@
+<div style="margin-top: 10px;">
+    <h5>New Diary</h5>
+    <div class="form-group" style="margin-top: 10px;">
+        <form id="form-upload-location" method="POST">
+            {{ form.csrf_token }}
+            <input class="form-control" id="title" minlength="5" name="title" type="text" value="" placeholder="title">
+            <textarea class="form-control" rows="2" name="content" id="content" placeholder="content"></textarea><br>
+            {{ wtf.form_field(form.start_date, class="form-control form-control-sm") }}
+            {{ wtf.form_field(form.end_date, class="form-control form-control-sm") }}
+            {{ wtf.form_field(form.diary_status, class="form-control form-control-sm") }}
+            <br>
+            <div class="btn-group">
+                <input class="btn btn-primary btn-sm" id="sm_comment" name="sm_comment" type="submit" value="Add Diary">
+            </div>
+        </form>
+    </div>
+    <hr>
+    <div style="overflow: auto; white-space: nowrap;">
+        <div id="comments">
+            {% if o_current %}
+            <div class="tab-content" >
+                {% for item in o_current.scComments %}
+                    {% if item.UserID == current_user.id %}
+                    <div role="tabpanel" style="padding: 10px; border: dotted thin; margin: 10px;">
+                        <div class="form-group" >
+                            <form id="form-upload-location" method="POST">
+                                {{ form.csrf_token }}
+                                <input id="commentid" name="commentid" type="hidden" value="{{item.id}}">
+                                <label>title:&nbsp;</label><input class="form-control" id="title" minlength="5" name="title" type="text" value="{{item.title}}" placeholder="title">
+                                <label>content:&nbsp;</label><textarea class="form-control" rows="2" name="content" id="content" value="{{item.content}}" placeholder="content">{{item.content}}</textarea><br>
+                                {% if item.start_date %}
+                                <label>start_date:&nbsp;</label>{{ form.start_date(value=item.start_date.strftime("%Y-%m-%d")) }}<br>
+                                {% else %}
+                                <label>start_date:&nbsp;</label>{{ form.start_date }}<br>
+                                {% endif %}
+                                {% if item.end_date %}
+                                <label>end_date:&nbsp;</label>{{ form.end_date(value=item.end_date.strftime("%Y-%m-%d")) }}<br>
+                                {% else %}
+                                <label>end_date:&nbsp;</label>{{ form.end_date }}<br>
+                                {% endif %}
+                                <label>diary_status:&nbsp;</label>{{ form.diary_status(value=item.diary_status) }}<br>
+                                <div class="btn-group">
+                                    <input class="btn btn-primary btn-sm" id="sm_comment_edit" name="sm_comment_edit" type="submit" value="Update Diary">
+                                </div>
+                            </form>
+                            <span>by: {{item.user.username}}</span>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div role="tabpanel">
+                        <small><label>title:&nbsp;</label><b>{{item.title}}</b></small>
+                        <div class="media p-0">
+                            <div class="media-body">
+                                <small><label>content:&nbsp;</label>{{item.content}}</small><br>
+                                <small><label>start_date:&nbsp;</label>{{ form.start_date(value=item.start_date.strftime("%Y-%m-%d"))  }}</small><br>
+                                <small><label>end_date:&nbsp;</label>{{ form.end_date(value=item.end_date.strftime("%Y-%m-%d"))  }}</small><br>
+                                <small><label>diary_status:&nbsp;</label>{{ form.diary_status(value=item.diary_status) }}</small><br>
+                                <small><span>by: {{item.user.username}}</span></small>
+                                <hr>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endfor%}
+            </div>
+                
+            {% endif %}
+        </div>
+    </div>
+    
+</div>
+
+<script>
+</script>
+
+

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12">
+        <h5>Events</h5>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Visitor Name</th>
+                    <th scope="col">Vip</th>
+                    <th scope="col">Related Person</th>
+                    <th scope="col">In</th>
+                    <th scope="col">Out</th>
+                    <th scope="col">Visit for</th>
+                    <th>Phone Number</th>
+                    <th>Note</th>
+                    <th>Note</th>
+                </tr>
+            </thead>
+            <tbody>
+
+
+                {% for visitor_event in list_visitor_events %}
+                <tr>
+                    <td><a
+                            href="{{ url_for('visitor', visitor_id=visitor_event.emp_visitor_id) }}">{{visitor_event.visitor.name}}</a>
+                    </td>
+                    <td>{% if visitor_event.visitor.vip %} Vip {% endif %}</td>
+                    <td>{{visitor_event.related_person.username}}</td>
+                    <td>{{visitor_event.start_time}}</td>
+                    <td>{{visitor_event.end_time}}</td>
+                    <td>{{visitor_event.content}}</td>
+                    <td>{{visitor_event.visitor.phone}}</td>
+                    <td>{{visitor_event.note}}</td>
+                    <td><a
+                            href="{{ url_for('visitor_event', visitor_id=visitor_event.emp_visitor_id, event_id=visitor_event.id) }}">Edit</a>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+    <div class="col-md-12">
+        <h4>Add new visit event</h4>
+    </div>
+    <div class="col-md-12">
+        <div class="row">
+            {% for visitor in visitors%}
+            <div style="float: left; margin: 5px 15px;">
+                <td><a
+                        href="{{ url_for('visitor_event', visitor_id=visitor.id, event_id=0) }}">{{ visitor.name+' ('+visitor.company+')' }}</a>
+                        <span class="badge badge-pill badge-info"> {{visitor.emp_visitor_events.count()}}</span>
+                </td>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-md-12">
+        <p>
+            <h4>Add new visitor?</h4>
+            <a href="{{ url_for('visitor', visitor_id=0) }}">Click to Add It</a></p>
+    </div>
+
+    <div class="col-md-12">
+        <nav aria-label="Page navigation example">
+
+            {{ pagination.links }}
+        </nav>
+    </div>
+</div>
+{% endblock %}

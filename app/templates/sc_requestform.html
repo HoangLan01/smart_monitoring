@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %} Empty{% endif %} {% if o_current %} [{{o_current.arrow() |safe}}] {% endif %}
+        </h4>
+        {% if o_current %}
+        <h6>For {{o_current.sc_contact.fullname}}:{{o_current.sc_unit.name}}:{{o_current.sc_request_type.name}}:{{o_current.sc_warehouse.name}}</h6>
+        {% endif %}
+    </div>
+    <div class="col-md-12">
+        <form action="" method="post" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            {{ wtf.form_errors(form, hiddens="only") }}
+            <div class="row">
+                <div class="col col-4">
+                    {{ wtf.form_field(form.code, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-4">
+                    {{ wtf.form_field(form.note, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-4">
+                    {{ wtf.form_field(form.request_date, class="form-control form-control-sm") }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col col-4">
+                    {{ wtf.form_field(form.sc_project_id, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-4">
+                    {{ wtf.form_field(form.sc_contract_id, class="form-control form-control-sm") }}
+                </div>
+            </div>
+            <div class="row" style="display: none;">
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_contact_id, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_request_type_id, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_unit_id, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_warehouse_id, class="form-control form-control-sm") }}
+                </div>
+            </div>
+            <hr>
+            <div class="form-group">
+                {% include '_submits.html' %}
+            </div>
+        </form>
+    </div>
+    <div class="col-sm-12">
+        {% if o_current%}
+        <a href="{{url_for('sc.requestform', id=o_current.id)}}?action=download" download="request_form_{{o_current.id}}.docx"> <i class="fa fa-print"></i>&nbsp;&rightarrow;&nbsp;download</a>
+        {% endif%}
+    </div>
+    <div class="col-md-12">
+        {% if o_current%}
+        {% for o_item in o_current.sc_warehouse_inout_codes %}
+            <span><hr>code: 
+                {% if o_current and o_current.can_go() %}
+                <a href="{{ url_for('sc.warehouseinoutcode', rq_id = o_current.id, id = o_item.id) }}">{{o_item.code}} - {{o_item.sc_request_form_items.count()}} items</a></span>
+                {% else %}
+                {{o_item.code}} - {{o_item.sc_request_form_items.count()}} items
+                {% endif%}
+            &nbsp;-&nbsp;<a href="{{url_for('sc.warehouseinoutcode', rq_id = o_current.id, id = o_item.id)}}?action=download" download="XNK_{{o_item.id}}.docx"> <i class="fa fa-print"></i></a>
+            <br>
+        {% endfor %}
+        {% endif%}
+    </div>
+    <div class="col-md-12">
+        {% if o_current and o_current.can_go() %}
+        <hr>
+            <small><a href="{{ url_for('sc.requestformitem', rq_id = o_current.id, id = 0) }}"><i class="fa fa-plus" style="font-size:12px;color:blue"></i></small> add item</a><br>
+            <small><a href="{{ url_for('sc.warehouseinoutcode', rq_id = o_current.id, id = 0) }}"><i class="fa fa-plus" style="font-size:12px;color:blue"></i></small> add code for in/out</a>
+        <hr>
+        <table class="table">
+            <thead>
+              <tr>
+                <th><small>id</small></th>
+                <th><small>label</small></th>
+                <th><small>pn_model</small></th>
+                <th><small>sn</small></th>
+                <th><small>quantity</small></th>
+                <th><small>unit</small></th>
+                <th><small>manufacture</small></th>
+                <th><small>request_date</small></th>
+                <th><small>note</small></th>
+                <th><small>Edit</small></th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_current.sc_request_form_items %}
+              <tr>
+                <td><small>{{o_item.id}}</small></td>
+                <td><small>{{o_item.label}}</small></td>
+                <td><small>
+                    {% if o_item.sc_equipmentx %}
+                        {{o_item.sc_equipmentx.pn_model}}
+                    {% else %}
+                        {{o_item.pn_model}}
+                    {% endif %}
+                </small>
+                </td>
+                <td><small>{{o_item.sn}}
+                {% if o_item.sc_equipmentx %}
+                    /{{o_item.sc_equipmentx.sn}}
+                {% endif %}</small></td>
+                <td><small>{{o_item.quantity}}
+                    {% if o_item.sc_equipmentx %}
+                        /{{o_item.sc_equipmentx.quantity}}
+                    {% endif %}
+                </small>
+                </td>
+                <td>
+                  <small>
+                    {% if o_item.sc_equipmentx %}
+                        {{o_item.sc_equipmentx.sc_caculation_unit.code}}
+                    {% else %}
+                        {{o_item.sc_caculation_unit.code}}
+                    {% endif %}
+                  </small>
+                </td>
+                <td><small>{{o_item.manufacture}}</small></td>
+                <td><small>{{o_item.request_date}}</small></td>
+                <td><small>{{o_item.note}}
+                    {% if o_item.scWarehouseInOutcode %}
+                        /XNK: {{o_item.scWarehouseInOutcode.code}}
+                    {% endif %}
+                    {% if o_item.sc_equipmentx %}
+                        &nbsp;&RightArrow;&nbsp;<a href = "{{ url_for('sc.equipmentX', id = o_item.sc_equipmentx.id)}}">{{ o_item.sc_equipmentx.id}}. {{ o_item.sc_equipmentx.label}}</a>
+                    {% endif%}
+                </small></td>
+                <td><small>
+                    {% if o_item.scWarehouseInOutcode and o_item.scWarehouseInOutcode.islock %}
+                    --locked--
+                    {% else %}
+                    <a href="{{ url_for('sc.requestformitem', rq_id = o_current.id, id = o_item.id) }}">edit</a>
+                    {% endif%}
+                </small></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        {% endif%}
+    </div>
+
+    
+    
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <hr>
+        <p>
+            {% if back_url %}
+                <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+            {% else %}
+                <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+            {% endif %}
+            </p>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,10 @@
+{% block app_content %}
+<div class="container" style="padding: 100px;">
+    <p style="font-size: 100px; color: gray; text-align: center;"><b>ERROR: ERROR</b></p>
+    <p>The administrator has been notified. Sorry for the inconvenience!</p>
+    <hr>
+</div>
+{% if current_user.is_authenticated %}
+<p><a href="{{ url_for('index') }}">Home</a></p>
+{% endif %}
+{% endblock %}

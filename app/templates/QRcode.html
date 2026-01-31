@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+    <div class="col-md-12">
+        {{ wtf.quick_form(form) }}
+        <hr>
+    </div>
+    
+</div>
+<div class="row">
+    <div class="col-2">
+        <h5>Information</h5>
+        <span>id: {{resp['id']}}</span><br>
+        <span>type: {{resp['type']}}</span><br>
+    </div>
+    <div class="col-10">
+        <h5>Details</h5>
+        {% if resp['rcTopic'] %}
+        {% set o_item = resp['rcTopic'] %}
+        {% set edit_url = 'sc.topic' %}
+        
+        <table class="table table-sm">
+            <thead>
+              <tr>
+                <th style="text-align: center;">id</th>
+                <th style="text-align: center;">Name</th>
+                <th style="text-align: center;">Status</th>
+                <th style="text-align: center;">EquimentXs</th>
+                <th style="text-align: center;">File(s)</th>
+                <th style="text-align: center;">Related record(s)</th>
+                <th style="text-align: center; width: 30%;">QRcode</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% set temp_url = url_for(edit_url, id=o_item.id) %}
+              <tr>
+                <td><small>{{o_item.id}}</small></td>
+                <td style="width:20%;text-align: center;"><small>{{o_item.name}}<br></small>
+                  <a href="{{ temp_url }}"><i class="fa fa-edit" style="color:green"></i></a>
+                </td>
+                <td style="width: 10%;">
+                    <small>{{o_item.sc_topic_status.name}}</small><br>
+                    <small>{{o_item.sc_topic_type.name}}</small>
+                </td>
+                <td style="width: 25%;">
+                      {% for item in o_item.scEquipmentXscTopics %}
+                      <small><a href="{{ url_for('sc.equipmentX', id = item.sc_equipmentx.id) }}">[{{item.sc_equipmentx.label}}]</small> </a><br />
+                      {% set pars = '0/'+item.sc_equipmentx.id|string %}
+                      <img loading="lazy" src="{{ url_for('sc.qrcode', pars = pars ) }}" style="background-size:cover; background-position: center;border: 1px solid #bbb;max-width: 150px;"/><br>
+                      <small>sc_sn: {{item.sc_equipmentx.sn}}</small><br>
+                      <small>sc_warehouse: {{item.sc_equipmentx.sc_warehouse.name}}</small><br>
+                      <small>sc_internal_unit: {{item.sc_equipmentx.sc_unit.name}}</small><br>
+                      <small>sc_vendor: {{item.sc_equipmentx.sc_vendor.name}}</small><br>
+                      <small>sc_status: {{item.sc_equipmentx.sc_equipmentx_status.name}}</small><br>
+                      <small>sc_contract: {{item.sc_equipmentx.sc_contract.code}}</small><br>
+                      <hr>
+                      {% endfor %}
+
+                </td>
+                <td style="width: 20%;">
+                    {% if o_item %}
+                    {% for item in o_item.scAttachments.filter_by(enable=True).all() %}
+                        &RightArrow;&nbsp;<a href="{{item.get_attachment_path()}}" target = "_blank">{{item.name}}</a><br>
+                    {% endfor%}
+                    {% endif %}
+                </td>
+                <td style="width: 15%;">
+                    {% for item in o_item.getRelatedTopic()%}
+                        <span><a href="{{url_for('sc.topic', id = item.id)}}"> {{item.name}}</a></span><br>
+                        <small>{{item.sc_topic_status.name}}</small><br>
+                        <small>{{item.sc_topic_type.name}}</small><br>
+                        {% set pars = '1/'+item.id|string %}
+                        <img loading="lazy" src="{{ url_for('sc.qrcode', pars = pars ) }}" style="background-size:cover; background-position: center;border: 1px solid #bbb;max-width: 150px;"/><br>
+                        <hr>
+                    {% endfor%}
+                </td>
+                <td style="width: 10%;">
+                    {% if o_item %}
+                    {% set pars = '1/'+o_item.id|string %}
+                    <img loading="lazy" src="{{ url_for('sc.qrcode', pars = pars ) }}" style="background-size:cover; background-position: center;border: 1px solid #bbb;max-width: 150px;"/>
+                    {% endif %}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        {% endif%}
+        {% if resp['rcEquipment'] %}
+        {% set o_item = resp['rcEquipment'] %}
+        {% set edit_url = 'sc.equipmentX' %}
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>id</th>
+                    <th>label</th>
+                    <th>pn_model</th>
+                    <th>sn</th>
+                    <th>quantity</th>
+                    <th>warehouse</th>
+                    <th>manufacture</th>
+                    <th>oc</th>
+                    <th style="width: 15%;">QRcode</th>
+                    <th>status</small></th>
+                    <th style="width: 25%;">dossiers</small></th>
+                    <th>Edit</small></th>
+                </tr>
+                </thead>
+                <tbody>
+                {% set temp_url = url_for(edit_url, id=o_item.id) %}
+                <tr>
+                    
+                    <td>{{o_item.id}}</td>
+                    <td>{{o_item.label}}</td>
+                    <td>{{o_item.pn_model}}</td>
+                    <td>{{o_item.sn}}</td>
+                    <td>{{o_item.quantity}}</td>
+                    <td>{{o_item.sc_warehouse.name}}</td>
+                    <td>{{o_item.sc_vendor.name}}</td>
+                    <td>{{o_item.oc}}</td>
+                    <td>
+                        <a href="{{ url_for('sc.qrcode', pars = o_item.id ) }}" target="_blank"><img loading="lazy" src="{{ url_for('sc.qrcode', pars = o_item.id ) }}" style="background-size:cover; background-position: center;border: 1px solid #bbb;max-width: 100%;"/></a>
+                    <span style="display: none;">{{o_item.as_dict()}}</span></td>
+                    <td>{{o_item.sc_equipmentx_status.name}}</td>
+                    <td>
+                    {% if o_item %}
+                            {% for item in o_item.scEquipmentXscTopics %}
+                                <a href="{{ url_for('sc.topic', id = item.sc_topic_id) }}">&rightarrow;{{item.scTopic.id}}. {{item.scTopic.name}}</a><br />
+                                {% set pars = '1/'+item.sc_topic_id|string %}
+                                <img loading="lazy" src="{{ url_for('sc.qrcode', pars = pars ) }}" style="background-size:cover; background-position: center;border: 1px solid #bbb;max-width: 150px;"/><br>
+                                {% set x_toppic = item.scTopic %}
+                                <small>{{x_toppic.sc_topic_status.name}}</small><br>
+                                <small>{{x_toppic.sc_topic_type.name}}</small><br>
+                                <small><b>Equipment(s): </b></small><br>
+                                {% for x_item in x_toppic.scEquipmentXscTopics %}
+                                <a href="{{ url_for('sc.equipmentX', id = x_item.sc_equipmentx_id) }}"><small>&nbsp;&plus; {{x_item.sc_equipmentx.id}} {{x_item.sc_equipmentx.sn}} {{x_item.sc_equipmentx.label}}</small></a>
+                                {% endfor %}
+                            {% endfor %}
+                    {% endif %}
+                    </td>
+                    <td><a href="{{ temp_url }}">edit</a></td>
+                </tr>
+                </tbody>
+            </table>
+        {% endif%}
+    </div>
+    <div class="col-12" style="text-align: center;">
+    </div>
+</div>
+{% endblock %}

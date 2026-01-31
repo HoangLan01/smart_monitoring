@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <table id="example" class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>code</th>
+                <th>tieng_viet</th>
+                <th>english</th>
+                <th>count</th>
+                <th>enable</th>
+                <th>change</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in items %}
+              <tr>
+                <td>{{o_item.id}}</td>
+                <td>{{o_item.code}}</td>
+                <td>{{o_item.tieng_viet}}</td>
+                <td>{{o_item.english}}</td>
+                <td>
+                  {% if o_item.enable %}
+                  {{o_item.sc_equipmentxs.count()}}</td>
+                  {% endif %}
+                <td>
+                  <div>
+                    <label style="display: none;">{{o_item.enable}}</label>
+                    {% if o_item.enable == False %}
+                    <span style="display: inline-block;">
+                      <i class="fa fa-check-circle" style="font-size:24px;color:red"></i>
+                    </span>
+                    {% else %}
+                    <span style="display: inline-block;">
+                      <i class="fa fa-check-circle" style="font-size:24px;color:blue"></i>
+                    </span>
+                    {% endif %}
+                  </div>
+                </td>
+                <td>
+                  <div>
+                    <a href="?hscode_id={{o_item.id}}" style="display: inline-block;">&nbsp;&rarr;&nbsp;change</a>
+                  </div>
+                </td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block head %}
+{{ super() }}
+<script src="https://js.api.here.com/v3/3.1/mapsjs-core.js" type="text/javascript" charset="utf-8"></script>
+<script src="https://js.api.here.com/v3/3.1/mapsjs-service.js" type="text/javascript" charset="utf-8"></script>
+<script src="https://js.api.here.com/v3/3.1/mapsjs-ui.js" type="text/javascript" charset="utf-8"></script>
+<script type="text/javascript" src="https://js.api.here.com/v3/3.1/mapsjs-mapevents.js"></script>
+<script type="text/javascript" src="{{ url_for('static', filename='js/city.js') }}"></script>
+<link rel="stylesheet" type="text/css" href="https://js.api.here.com/v3/3.1/mapsjs-ui.css" />
+{% endblock %}
+
+{% block app_content %}
+<div class="row" style="margin: 0;">
+    <div class="col-md-12">
+        <div>
+            <h4>Công việc</h4>
+            <form action="" method="post" enctype="multipart/form-data">
+                {{ wtf.form_errors(form, hiddens="only") }}
+                <div class="row">
+                    <div class="col col-md-3">
+                        {{ wtf.form_field(form.task_status, class="form-control form-control-sm") }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col col-md-6">
+                        {{ wtf.form_field(form.start_date, class="form-control form-control-sm", type='date') }}
+                    </div>
+                    <div class="col col-md-6">
+                        {{ wtf.form_field(form.end_date, class="form-control form-control-sm", type='date') }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col col-md-6">
+                        {{ wtf.form_field(form.title, class="form-control form-control-sm") }}
+                    </div>
+                    <div class="col col-md-6">
+                        {{ wtf.form_field(form.assignee, class="form-control form-control-sm") }}
+                    </div>
+                </div>
+                {{ wtf.form_field(form.content, class="form-control form-control-sm") }}
+                <div class="row">
+                    <div class="col col-md-6">
+                        {{ wtf.form_field(form.sc_ship_id, class="form-control form-control-sm") }}
+                    </div>
+                    <div class="col col-md-6">
+                        {{ wtf.form_field(form.sc_inf_id, class="form-control form-control-sm") }}
+                    </div>
+                </div>
+                {% include '_form_image.html' %}
+                <div class="form-group">
+                    {{ wtf.form_field(form.add, class='btn btn-success btn-sm') }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/upload_images.js') }}" type="text/javascript" charset="utf-8"></script>
+<script>
+    window.onload = function () {
+    }
+</script>
+<style>
+    .H_ib_body {
+        bottom: 40px;
+    }
+    .H_ib_tail {
+        margin: -50px -10px;
+    }
+</style>
+{% endblock %}

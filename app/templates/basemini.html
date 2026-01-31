@@ -1,0 +1,45 @@
+{% extends 'bootstrap/base.html' %}
+
+{% block title %}
+{% if title %}{{ title }} - Tango{% else %}Welcome to Tango Project{% endif %}
+{% endblock %}
+{% block content %}
+<div class="container" style="padding-top: 80px;">
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-info" role="alert">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+    {# application content needs to be provided in the app_content block #}
+    {% block app_content %}
+    {% endblock %}    
+</div>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+{% if sc_scripts %}{{ sc_scripts |safe }}{% endif %}
+<script>
+    $(".disabled").click(function(event) {
+        event.preventDefault();
+        return false;
+    });
+    function reload_page(){
+        if (window.history.replaceState){
+            window.history.replaceState(null, null, window.location.href);
+        }
+        window.location = window.location.href;
+    }
+</script>
+{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+<link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+{% endblock %}
+{% block styles %}
+{{super()}}
+<link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}">
+{% endblock %}

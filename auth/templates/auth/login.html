@@ -1,0 +1,41 @@
+{% extends "auth/base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+
+{% block title %}
+{% if title %}{{ title }} - OSB seacom CloudCamera{% else %}Welcome to OSB Temas{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="padding-top: 70px;">
+    <div class="row">
+        <div class="col-sm-12" style="text-align: center;">
+            <h5>Login {% if type %}{{ type }}{% endif %}</h5>
+        </div>
+        <div class="col-sm-3"></div>
+        <div class="col-sm-6">
+            <div class="col-md-12 text-center">
+                <img id='loadingImg' class="center-block mx-auto" style='display:none;' src="{{ url_for('static', filename='images/loadingImg.gif') }}">
+            </div>
+            <div class="col-md-12">
+                <div class="container" style="padding-top: 5px;">
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-info" role="alert">{{ message }}</div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+                {# application content needs to be provided in the app_content block #}
+                {% block app_content %}{% endblock %}
+                </div>
+            </div>
+            <div class="col-md-12">
+                {{ wtf.quick_form(form) }}
+            </div>
+            <div id='events'></div>
+        </div>
+        <div class="col-sm-3"></div>
+       
+    </div>
+</div>
+{% endblock %}

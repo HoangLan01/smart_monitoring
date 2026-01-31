@@ -1,0 +1,217 @@
+{% extends 'bootstrap/base.html' %}
+
+{% block title %}
+{% if title %}{{ title }} - Tango{% else %}Welcome to Tango Project{% endif %}
+{% endblock %}
+
+{% block navbar %}
+{% if not current_user.is_anonymous %}
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background-color: #e3f2fd;">
+    <a class="navbar-brand" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='images/smp_logo.png') }}" height="30" class="d-inline-block align-top"
+            alt="">
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+            {% if current_user.is_anonymous %}
+            <li class="nav-item"><a id="login" class="nav-link" href="{{ url_for('auth.login') }}">Login</a></li>
+            <li class="nav-item"><a id="reset_password_request" class="nav-link"
+                    href="{{ url_for('auth.reset_password_request') }}">Reset Password</a></li>
+            {% else %}
+            <li class="nav-item">
+                <a id="index" class="nav-link" href="{{ url_for('index') }}">Home<span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="" role="button" data-toggle="dropdown"  aria-haspopup="true" aria-expanded="false">
+                    Companies
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="{{ url_for('sc.ships') }}">Vessels & ships</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.shipowners') }}">Companies/Ships owners</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.captains') }}">Captains</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('sc.contracts') }}">Contracts</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('sc.boxs') }}">Seacom Box</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.telephones') }}">Telephones</a>
+                    
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="" role="button" data-toggle="dropdown"  aria-haspopup="true" aria-expanded="false">
+                    Members
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="{{ url_for('sc.members') }}">Members</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('sc.contacts') }}">Contacts</a>
+                    
+                </div>
+            </li>    
+            <li class="nav-item dropdown" style="display: none;">
+                <a class="nav-link dropdown-toggle" href="#" id="" role="button" data-toggle="dropdown"  aria-haspopup="true" aria-expanded="false">
+                    Dossier
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="{{ url_for('sc.locations') }}">Locations</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.topics') }}">Dossiers</a>
+                    <div class="dropdown-divider"></div>
+                </div>
+            </li>  
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="" role="button" data-toggle="dropdown"  aria-haspopup="true" aria-expanded="false">
+                    Inventory
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="{{ url_for('sc.vendors') }}">Vendors</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.warehouses') }}">Warehouses</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.CalculationUnits') }}">Calculation Unit</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.SuppliesTypes') }}">Supplies Type</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.EquipmentXStatuses') }}">EquipmentX Status</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('sc.hscodes') }}">HS code</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('sc.units') }}">Internal Units</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.projects') }}">Projects</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('sc.equipmentXs') }}">EquimentXs</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('sc.topics') }}">Dossier/Records</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.diary') }}">Dossier/Records Diary</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.TopicTypes') }}">Dossier/Records Typies</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('sc.readqrcode') }}">Read QRcode</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.requestforms') }}">Request forms</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.stockinouts') }}">in/out stock monitor</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('sc.report') }}">Report</a>
+                    
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('sc.kingsats') }}">Kingsats</a>
+                    
+                </div>
+            </li>  
+            <li class="nav-item">
+                <a id="index" class="nav-link" href="{{ url_for('cam.index') }}">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" height="14" class="d-inline-block align-midle" alt="">
+                    cam<span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="" role="button" data-toggle="dropdown"  aria-haspopup="true" aria-expanded="false">Infor(s)
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="{{ url_for('seacomcam.ships') }}">Ships</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('sc.ports') }}">Ports</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('sc.soss') }}">SOS</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.photos') }}">Photo</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.journeys') }}">Journeys</a>
+                    <a class="dropdown-item" href="{{ url_for('sos') }}">SOS by press on seacom boxs</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('journey') }}">Journeys (2)</a>
+                    <a class="dropdown-item" href="{{ url_for('lives') }}">Lives camera (<b>old</b>)</a>
+                </div>
+            </li>   
+
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="" role="button" data-toggle="dropdown"  aria-haspopup="true" aria-expanded="false">
+                    {{ current_user.username }}
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="{{ url_for('auth.edit_profile') }}">Profile</a>
+                    <a class="dropdown-item" href="{{ url_for('auth.about') }}">About</a>
+                    <a class="dropdown-item" href="{{ url_for('auth.index') }}">Members and Auth</a>
+                    {% if current_user.is_administrator() %}
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('seacomcam.token_generator') }}">Token Generator</a>
+                    <a class="dropdown-item" href="{{ url_for('sc.emptys') }}">template Empy</a>
+                    <div class="dropdown-divider"></div>
+                    {% endif%}
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('auth.logout') }}">Logout</a>
+                </div>
+            </li>  
+        </ul>
+        <form class="form-inline my-2 my-lg-0" action="{{ url_for('sc.search')}}">
+            <input id="querystring" name="querystring" class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+        </form>
+        {% endif %}
+    </div>
+</nav>
+{% endif %}
+<div style="position: fixed; bottom: 20px; right:20px; z-index:99;border: None">
+    <a class="nav-link py-0" onclick="reload_page()" href = ""><small><i class="fa fa-undo"></i></small></a>
+</div>
+{% endblock %}
+{% block content %}
+<div class="container-fluid" style="padding-top: 70px;">
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-info" role="alert">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+    {# application content needs to be provided in the app_content block #}
+    {% block app_content %}
+    {% endblock %}    
+</div>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='datatables/DataTables-1.13.8/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ url_for('static', filename='datatables/DataTables-1.13.8/js/dataTables.bootstrap4.min.js') }}"></script>
+{% if sc_scripts %}{{ sc_scripts |safe }}{% endif %}
+<script>
+    Object.assign(DataTable.defaults, {
+        pageLength: 100
+    });
+    new DataTable('#example');
+</script>
+<script>
+    $(".disabled").click(function(event) {
+        event.preventDefault();
+        return false;
+    });
+    function reload_page(){
+        if (window.history.replaceState){
+            window.history.replaceState(null, null, window.location.href);
+        }
+        window.location = window.location.href;
+    }
+</script>
+{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+<link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+<link rel="stylesheet" href="{{ url_for('static', filename='datatables/DataTables-1.13.8/css/jquery.dataTables.min.css') }}"/>
+<style>
+    .form-group .form-control .form-control-label{
+        padding: 0;
+        margin: 0;
+    }
+    .form-control-label{
+        padding: 0;
+        margin-bottom: 0.1rem;
+    }
+    .form-control{
+        padding: 0;
+        margin: 0;
+    }
+    .form-group{
+        margin-bottom: 0.5rem;
+    }
+</style>
+{% endblock %}
+{% block styles %}
+{{super()}}
+<link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}">
+{% endblock %}

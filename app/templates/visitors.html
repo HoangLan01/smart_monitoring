@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>Visitors</h1>
+    </div>
+    <div class="col-md-12">
+
+        {% for visitor in visitors %}
+        <div style="border-bottom: solid gray 2px;">
+            <a href="{{url_for('visitor', visitor_id=visitor.id)}}">{{visitor.name}}</a>
+            <p>Company: <i>{{visitor.company}}</i></p>
+        </div>
+        {% endfor %}
+
+    {% if current_user.is_administrator() %}
+    <div class="col-md-12">
+        <p>
+            Add new visitor?
+            <a href="{{ url_for('visitor', visitor_id=0) }}">Click to Add It</a></p>
+    </div>
+    {% endif %}
+
+    <div class="col-md-12">
+        <nav aria-label="Page navigation example">
+
+            {{ pagination.links }}
+        </nav>
+    </div>
+</div>
+
+
+{% endblock %}

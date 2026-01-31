@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4>
+    {% if rc %}
+        <h6>For {{rc.sc_contact.fullname}}:{{rc.sc_unit.name}}:{{rc.sc_request_type.name}}:{{rc.sc_warehouse.name}}</h6>
+    {% endif %}
+</div>
+    <div class="col-md-12">
+        {%if o_current and o_current.islock%}
+            <span><b>code: </b>{{o_current.code}}</span><br>
+            <span><b>update_date: </b>{{o_current.update_date}}</span><br>
+            <span><b>note: </b>{{o_current.note}}</span><br>
+        {% else %}
+            {{ wtf.quick_form(form) }}
+        {% endif %}
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <hr>
+        <p>
+            {% if back_url %}
+                <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+            {% else %}
+                <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+            {% endif %}
+            </p>
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-md-12">
+        {% if rc%}
+        <br><span>Already added</span><br>
+        <table class="table">
+            <thead>
+              <tr>
+                <th><small>id</small></th>
+                <th><small>label</small></th>
+                <th><small>pn_model</small></th>
+                <th><small>sn</small></th>
+                <th><small>quantity</small></th>
+                <th><small>unit</small></th>
+                <th><small>manufacture</small></th>
+                <th><small>request_date</small></th>
+                <th><small>note</small></th>
+                <th><small>Edit</small></th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in rc.sc_request_form_items %}
+              <tr>
+                <td><small>{{o_item.id}}</small></td>
+                <td><small>{{o_item.label}}</small></td>
+                <td><small>
+                    {% if o_item.sc_equipmentx %}
+                        {{o_item.sc_equipmentx.pn_model}}
+                    {% else %}
+                        {{o_item.pn_model}}
+                    {% endif %}
+                </small>
+                </td>
+                <td><small>{{o_item.sn}}
+                {% if o_item.sc_equipmentx %}
+                    /{{o_item.sc_equipmentx.sn}}
+                {% endif %}</small></td>
+                <td><small>{{o_item.quantity}}
+                    {% if o_item.sc_equipmentx %}
+                        /{{o_item.sc_equipmentx.quantity}}
+                    {% endif %}
+                </small>
+                </td>
+                <td>
+                  <small>
+                    {% if o_item.sc_equipmentx %}
+                        {{o_item.sc_equipmentx.sc_caculation_unit.code}}
+                    {% else %}
+                        {{o_item.sc_caculation_unit.code}}
+                    {% endif %}
+                  </small>
+                </td>
+                <td><small>{{o_item.manufacture}}</small></td>
+                <td><small>{{o_item.request_date}}</small></td>
+                <td><small>{{o_item.note}}
+                    {% if o_item.scWarehouseInOutcode %}
+                        /XNK: {{o_item.scWarehouseInOutcode.code}}
+                    {% endif %}
+                </small></td>
+                <td><small>
+                    {%if o_item.scWarehouseInOutcode and o_item.scWarehouseInOutcode.islock%}
+                    --locked--
+                    {% else %}
+                    <a href="{{ url_for('sc.requestformitem', rq_id = rc.id, id = o_item.id) }}">edit</a>
+                    {% endif%}
+                </small></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        {% endif%}
+</div>
+{% endblock %}

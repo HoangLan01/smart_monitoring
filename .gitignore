@@ -1,0 +1,51 @@
+# General
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Virtual Environment
+venv/
+env/
+.env
+
+# Large files
+*.rar
+*.zip
+tango.rar
+get-pip.py
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Certificates and Keys
+*.pem
+*.crt
+*.key
+*.p12
+
+# Project specific
+tmp/
+reports/
+config.py
+upload_cdrs.py
+
+# Migrations (optional, usually we want to keep them, but previous gitignore had it)
+# migrations/
+
+# Web assets (optional, based on previous gitignore)
+# /app/static/avatars/*
+# /app/static/downloads/*
+# /app/static/images/**/*.*
+# /app/static/uploads/**/*.*
+# !/app/static/images/logo.png

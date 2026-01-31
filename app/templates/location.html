@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+
+{% block title %}
+{% if title %}{{ title }} - seacom CloudCamera{% else %}Welcome to seacom CloudCamera{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="padding-top: 70px;">
+    <div class="row">
+        <div class="col-sm-3">
+            <h5>Input {% if type %}{{ type }}{% endif %}</h5>
+            <div class="col-md-12 text-center">
+                <img id='loadingImg' class="center-block mx-auto" style='display:none;' src="{{ url_for('static', filename='images/loadingImg.gif') }}">
+            </div>
+            <div class="col-md-12">
+                <div class="container" style="padding-top: 5px;">
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-info" role="alert">{{ message }}</div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+                {# application content needs to be provided in the app_content block #}
+                {% block app_content %}{% endblock %}
+                </div>
+            </div>
+            <div class="col-md-12">
+                {{ wtf.quick_form(form) }}
+            </div>
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-12">
+                        <button id="btn-box" class="float-right"><small><i class="fa fa-plus"></i></small></button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12" id = "box" style="display: none;">
+                <div class="row">
+                    <div class="col-md-9" style="display: none;">
+                        <select id="selecttargetList" name="selecttargetList" multiple="multiple"
+                            class="form-control form-control-sm">
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <hr>
+                    </div>
+                    <div class="col-md-12">
+                        <input id="search_input" type="text" name="search_input" placeholder="Search..." autocomplete="off" />
+                    </div>
+                    <div class="col-md-8">
+                        <select id="targetList" name="targetList" multiple="multiple" class="form-control form-control-sm"
+                            style="height: 200px; margin: 0px 2px 0px 3px;">
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="form-control form-control-sm" id="addPop">add</button>
+                        <button class="form-control form-control-sm" id="removePop">Remove</button>
+                    </div>
+                </div>
+                <hr>
+            </div>
+            
+            <div id='events'></div>
+            <div class="col-md-12">
+                <hr>
+                <p>
+                    {% if back_url %}
+                        <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+                    {% else %}
+                        <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+                    {% endif %}
+                    </p>
+            </div>
+
+
+        </div>
+        <div class="col-sm-9">
+            <h5>MAP</h5>
+            <div id="map" style="min-height: 85vh; height: 100%; max-height: 85vh;"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+    (function() {
+        var submit = document.getElementById('submit');
+        var form0 = submit.parentElement;
+        form0.classList.add("form-control-sm");
+        form0.addEventListener('submit', function(event) {
+            window.scrollTo(0, 0);
+            document.getElementById('loadingImg').style.display='block'; 
+            submit.style.display='none'; 
+        });
+        
+    }());
+    var search_input = document.getElementById('search_input');
+		$("#search_input").keyup(function () {
+			console.log("Handler for .keypress() called.");
+			console.log(search_input.value);
+			// ajax here
+			$.ajax({
+				type: "POST",
+				url: '/sc/get_keys',
+				data: {
+					'type': 'targetKB',
+					'value': search_input.value
+				},
+				success: function (response) {
+					console.log(response);
+					selectElement = document.getElementById('targetList');
+					if (response.constructor === Array) {
+						var i, L = selectElement.options.length - 1;
+						for (i = L; i >= 0; i--) {
+							selectElement.remove(i);
+						}
+						for (const element of response) {
+							var opt = document.createElement('option');
+							opt.value = element.id;
+							opt.innerHTML = element.name;
+							selectElement.appendChild(opt);
+						};
+					}
+
+
+				}
+			});
+		});
+		$('#addPop').click(function () {
+			if ($('#targetList option:selected').val() != null) {
+				var tempSelect = $('#targetList option:selected').val();
+				$('#targetList option:selected').remove().appendTo('#selecttargetList');
+				$("#targetList").attr('selectedIndex', '-1').find("option:selected").removeAttr("selected");
+				$("#selecttargetList").attr('selectedIndex', '-1').find("option:selected").removeAttr("selected");
+				$("#selecttargetList").val(tempSelect);
+				tempSelect = '';
+				update_value();
+			} else {
+				console.log("Before add please select any position.");
+			}
+		});
+		$('#removePop').click(function () {
+			if ($('#selecttargetList option:selected').val() != null) {
+				var tempSelect = $('#selecttargetList option:selected').val();
+				$('#selecttargetList option:selected').remove();
+				$("#selecttargetList").attr('selectedIndex', '-1').find("option:selected").removeAttr("selected");
+				$("#targetList").attr('selectedIndex', '-1').find("option:selected").removeAttr("selected");
+				$("#targetList").val(tempSelect);
+				update_value();
+				tempSelect = '';
+			} else {
+				console.log("Before remove please select any position.");
+			}
+		});
+		function update_value() {
+			var selectedList = document.getElementById('selecttargetList');
+            var selectedvalues = document.getElementById('actors');
+			var selectList = []
+			var i, L = selectedList.options.length - 1;
+			for (i = L; i >= 0; i--) {
+				selectList.push(String(selectedList.options[i].value));
+			}
+			selectedvalues.value = String(selectList.join(','));
+
+		};
+        const box = document.getElementById('box');
+        const btn_box = document.getElementById('btn-box');
+        btn_box.addEventListener('click', function HandlerClick(){
+            if (box.style.display =='none'){
+                box.style.display = 'block';
+                btn_box.innerHTML = '<small><i class="fa fa-minus"></i>'
+
+            } else{
+                box.style.display = 'none';
+                btn_box.innerHTML = '<small><i class="fa fa-plus"></i>'
+            }
+
+        });
+
+
+</script>
+
+{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{url_for('static', filename='leaflet/leaflet.css')}}">
+    <style>
+        .form-group .form-control .form-control-label{
+            padding: 0;
+            margin: 0;
+        }
+        .form-control-label{
+            padding: 0;
+            margin-bottom: 0.1rem;
+        }
+        .form-control{
+            padding: 0;
+            margin: 0;
+        }
+        .form-group{
+            margin-bottom: 0.5rem;
+        }
+    </style>
+
+{% endblock %}

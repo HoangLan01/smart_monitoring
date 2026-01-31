@@ -1,0 +1,17 @@
+[0;1;32m●[0m seacomPicoSOS.service - Seacaom Pico SOS Application
+     Loaded: loaded (/etc/systemd/system/seacomPicoSOS.service; enabled; vendor preset: enabled)
+     Active: [0;1;32mactive (running)[0m since Sun 2024-02-04 04:07:41 UTC; 4s ago
+   Main PID: 978831 (seacomPico.sh)
+      Tasks: 8 (limit: 33566)
+     Memory: 37.2M
+     CGroup: /system.slice/seacomPicoSOS.service
+             ├─978831 /bin/bash /opt/seacom/seacomPico.sh
+             ├─978840 /opt/seacom/venv/bin/python /opt/seacom/venv/bin/gunicorn seacomPico:app -b 0.0.0.0:8000 -w 1 --reload --timeout 300 --worker-connections 300 --limit-request-line 10240
+             └─978849 /opt/seacom/venv/bin/python /opt/seacom/venv/bin/gunicorn seacomPico:app -b 0.0.0.0:8000 -w 1 --reload --timeout 300 --worker-connections 300 --limit-request-line 10240
+
+Feb 04 04:07:41 seacom systemd[1]: Started Seacaom Pico SOS Application.
+Feb 04 04:07:41 seacom seacomPico.sh[978831]: Starting Flask example app.
+Feb 04 04:07:42 seacom seacomPico.sh[978840]: [2024-02-04 04:07:42 +0000] [978840] [INFO] Starting gunicorn 21.2.0
+Feb 04 04:07:42 seacom seacomPico.sh[978840]: [2024-02-04 04:07:42 +0000] [978840] [INFO] Listening at: http://0.0.0.0:8000 (978840)
+Feb 04 04:07:42 seacom seacomPico.sh[978840]: [2024-02-04 04:07:42 +0000] [978840] [INFO] Using worker: sync
+Feb 04 04:07:42 seacom seacomPico.sh[978849]: [2024-02-04 04:07:42 +0000] [978849] [INFO] Booting worker with pid: 978849

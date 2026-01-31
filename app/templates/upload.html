@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+{% import "bootstrap/utils.html" as util %}
+{% block html_attribs %} lang="en"{% endblock %}
+{% block metas %}
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+{% endblock %}
+{% block title %}Face ID{% endblock %}
+{% block styles %}
+{{super()}}
+<link href="{{url_for('static', filename='vxgplayer/vxgplayer.css')}}" rel="stylesheet"/>
+<link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+<link rel="stylesheet" href="{{url_for('static', filename='custom.css')}}">
+{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top:70px; min-height: 800px;">
+    <div class="row">
+        <div class="col-md-12">
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info" role="alert">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+            {# application content needs to be provided in the app_content block #}
+        </div>
+    </div>
+    <div class="alert alert-warning" role="alert" style="display: none;">
+        You have to fill all fields!
+    </div>
+    <div class="alert alert-success" role="alert" style="display: none;">
+        Upload successfully!
+    </div>
+    <div class="row">
+        <div class="col-sm-4">
+            <h3 style="display: inline">Total Images: </h3>
+            <h3 style="display: inline;" id="total-image">0</h3>
+            <div id="image" style="overflow: scroll; max-height: 650px;">
+                
+            </div>
+
+
+        </div>
+        <div class="col-sm-8">
+            <div class="row"><h2>Camera</h2></div>
+            
+            <div class="row">
+                <div class="col-sm-12" id="basic" style="text-align:center;">
+                    <video class="videostream" autoplay></video>
+                    <p>
+                        <button class="capture-button btn btn-secondary">Capture video</button>
+                        <button id="screenshot-button" class="btn btn-secondary">Screenshot</button>
+                        <button id="cssfilters-apply" class="btn btn-secondary">CSS Filters</button>
+                        <!--                        <button type="button" class="btn btn-primary" id="upload">Upload</button>-->
+                        <label for="file-upload" class="btn btn-secondary">
+                            Image Upload
+                        </label>
+                        <input id="file-upload" type="file" style="display: none;"
+                        accept=".jpg, .png, .jpeg, .gif, .bmp, .tif, .tiff|image/*" multiple/>
+                        <button id="btn-submit" class="btn btn-secondary">Submit</button>
+                    </p>
+                </div>
+            </div>
+            <div class="">
+                <div class="input-group row" style="display:None;">
+                    <label class="col-5" for="user_id">Email</label>
+                    <input class="form-control" type="text" id="user_id" name="user_id" placeholder=""
+                           value="{{user_id}}" disabled>
+                </div>
+                <div class="input-group row">
+                    <label class="col-5" for="email">Email</label>
+                    <input class="form-control" type="text" id="email" name="email" placeholder="" value="{{email}}"
+                           disabled>
+                </div>
+                <div class="input-group row" style="display: none;">
+                    <label class="col-5" for="name">Name</label>
+                    <input class="form-control" name="name" id="name" type="text">
+                </div>
+                <div class="input-group row" style="display: none;">
+                    <label class="col-5" for="phone">Phone Number</label>
+                    <input class="form-control" name="phone" id="phone" type="text">
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="col-md-12">
+                            {% include '_users.html' %}
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div id="screenshot0" style="text-align:center;">
+                            <img id="screenshot0-img" style="width:100%;">
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div id="screenshot1" style="text-align:center;">
+                            <img id="screenshot1-img" style="width:100%;">
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div id="screenshot2" style="text-align:center;">
+                            <img id="screenshot2-img" style="width:100%;">
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div id="screenshot" style="text-align:center;">
+                            <img id="screenshot-img" style="width:100%;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<textarea id="add-data" style="display: none;">{{ url_for('addData') }}</textarea>
+<div class="jumbotron text-center" style="margin-bottom:0">
+    <p>Footer</p>
+</div>
+{% endblock %}
+
+
+{% block head %}
+{{super()}}
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script type="text/javascript" src="{{url_for('static', filename='vxgplayer/vxgplayer.js')}}"></script>
+<script src="{{url_for('static', filename='vxgplayer/highlight.min.js')}}"></script>
+<script src="{{url_for('static', filename='js/upload.js')}}"></script>
+<script>
+    window.addEventListener("DOMContentLoaded", function () {
+        // Code for update image files
+        const img = document.querySelector('#screenshot0 img');
+        const fileSelector = document.getElementById('file-upload');
+        fileSelector.addEventListener('change', (event) => {
+            const fileList = event.target.files;
+            console.log(fileList);
+            getMetadataForFileList(fileList);
+        });
+        function getMetadataForFileList(fileList) {
+            for (const file of fileList) {
+                // Not supported in Safari for iOS.
+                const name = file.name ? file.name : 'NOT SUPPORTED';
+                // Not supported in Firefox for Android or Opera for Android.
+                const type = file.type ? file.type : 'NOT SUPPORTED';
+                // Unknown cross-browser support.
+                const size = file.size ? file.size : 'NOT SUPPORTED';
+                console.log({ file, name, type, size });
+                readImage(file);
+            }
+        }
+        function readImage(file, image_idx = img) {
+            // Check if the file is an image.
+            if (file.type && file.type.indexOf('image') === -1) {
+                console.log('File is not an image.', file.type, file);
+                return;
+            }
+            const reader = new FileReader();
+            reader.addEventListener('load', (event) => {
+                image_idx.src = event.target.result;
+                let newImage = `
+                <div style="width: 100%; padding: 10px;">
+                    <img class="image-data" src=${event.target.result} width="100%">
+                    <div class="overlay">
+                        <button class="btn btn-delete" style="width: 100%;"><i class="fa fa-trash"></i></button>
+                    </div>
+                </div>
+              `;
+                $('#image').prepend(newImage);
+                $('.btn-delete:first').click(deleteImage);
+                $('#total-image').text(parseInt($('#total-image').text()) + 1);
+            });
+            reader.addEventListener('progress', (event) => {
+                if (event.loaded && event.total) {
+                    const percent = (event.loaded / event.total) * 100;
+                    console.log(`Progress: ${Math.round(percent)}`);
+                }
+            });
+            reader.readAsDataURL(file);
+        }
+        // End of Code for update image files
+    }, false);
+    {% for image in images %}
+          var cImage = `
+            <div style="width: 100%; padding: 10px;">
+                <img class="image-data" src="data:image/png;base64,{{image}}" width="100%">
+                <div class="overlay">
+                    <button class="btn btn-delete" style="width: 100%;"><i class="fa fa-trash"></i></button>
+                </div>
+            </div>
+          `;
+          $('#image').prepend(cImage);
+          $('.btn-delete:first').click(deleteImage);
+          $('#total-image').text(parseInt($('#total-image').text()) + 1);
+    {% endfor%}
+
+
+</script>
+{% endblock %}

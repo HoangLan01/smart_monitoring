@@ -1,0 +1,29 @@
+<nav aria-label="Page navigation example">
+    {{ pagination.links }}
+</nav>
+<table id="example" class="table">
+    <thead>
+        <tr>
+            {% for field in fields %}
+                <th>{{ field["name"] }}</th>
+            {% endfor %}
+            <th>Sửa</th>
+            <th>Xóa</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+            <tr>
+                {% for field in fields %}
+                    {% if "attr1" in field %}
+                        <td>{{ item[field["attr"]][field["attr1"]] }}</td>
+                    {% else %}
+                        <td>{{ item[field["attr"]] }}</td>
+                    {% endif %}
+                {% endfor %}
+                <th><i class="fas fa-edit"></i></th>
+                <th><i class="fas fa-trash"></i></th>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

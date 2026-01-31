@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+    <div class="col-md-12">
+        {% if message %}{{ message }} {% else %}Empty{% endif %}
+    </div>
+    <div class="col-md-12"></div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+</div>
+<div class="row">
+    
+    <div class="col-md-6">
+        <table id="example" class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>u32_DrvID</th>
+                <th>Status</th>
+                <th>name</th>
+                <th>vessel name</th>
+                <th>imo</th>
+                <th>mmsi</th>
+                <th>call sign</th>
+                <th>modem sn</th>
+                <th>antenna sn</th>
+                <th>Edit</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_items %}
+              {% set temp_url = url_for(edit_url, id=o_item.id) %}
+              <tr>
+                <td><small>{{o_item.id}}</small></td>
+                <td><small>{{o_item.u32_DrvID}}</small></td>
+                <td>
+                  {% set antenna_status = o_item.getAntennaStatus() %}
+                  {% if antenna_status.status == 0 %}
+                  <span style="display: inline;" title="{{ antenna_status.note }}">
+                    <i class="fa fa-check-circle" style="font-size:12px;color:red"></i><br>
+                    <small style="color:red;">{{ antenna_status.status_text }}</small>
+                  </span>
+                  {% else %}
+                  <span style="display: inline;" title="{{ antenna_status.note }}">
+                    <i class="fa fa-check-circle" style="font-size:12px;color:blue"></i><br>
+                    <small style="color:blue;">{{ antenna_status.status_text }}</small>
+                  </span>
+                  {% endif %}
+                  <br><small style="color:gray;">{{ antenna_status.last_update }}</small>
+                </td>
+                <td><small>{{o_item.name}}</small></td>
+                <td><small>{{o_item.vessel_name}}</small>
+                  </td>
+                <td><small>{{o_item.imo}}</small></td>
+                <td><small>{{o_item.mmsi}}</small></td>
+                <td><small>{{o_item.callsign}}</small></td>
+                <td><small>{{o_item.modemsn}}</small></td>
+                <td><small>{{o_item.antennasn}}</small></td>
+                <td><small><a href="{{ temp_url }}">edit</a></small></td>
+                <td>
+                  <small>
+                    {% if antenna_status.status == 0 %}
+                      <button class="btn btn-sm btn-success" onclick="setKingsatStatus({{o_item.id}}, 1)" title="Set to ON">
+                        <i class="fa fa-toggle-on"></i> ON
+                      </button>
+                    {% else %}
+                      <button class="btn btn-sm btn-danger" onclick="setKingsatStatus({{o_item.id}}, 0)" title="Set to OFF">
+                        <i class="fa fa-toggle-off"></i> OFF
+                      </button>
+                    {% endif %}
+                    <button class="btn btn-sm btn-info" onclick="setKingsatStatus({{o_item.id}}, 2)" title="Set to Auto">
+                      <i class="fa fa-cog"></i> Auto
+                    </button>
+                  </small>
+                </td>
+               </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+    </div>
+    <div class="col-md-6">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-11">
+                <h5>MAP</h5>
+                <div id="map" style="height: 80vh;"></div>
+            </div>
+            <div class="col-1" style="background-color: cadetblue;opacity:0.1;">
+    
+            </div>
+    
+        </div>
+        </div>
+      </div>
+
+    </div>
+</div>
+  <div class="row">
+      <div class="col-md-12">
+          <p>
+              Add new table1?
+              {% set temp_url = url_for(edit_url, id=0) %}
+              <a href="{{ temp_url }}">Click to Add It</a></p>
+          <p>
+      </div>
+      <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+                {{ pagination.links }}
+            </nav>
+      </div>
+</div>
+
+{% endblock %}
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="{{url_for('static', filename='leaflet/leaflet.css')}}">
+<style>
+</style>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{url_for('static', filename='leaflet/leaflet.js')}}"></script>
+<script>
+  var OpenStreetMap = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; oMap teams'});
+    {% set c_lat = 16.7806659 %}
+    {% set c_lon = 108.9448516 %}
+	var map = L.map('map', {
+		center: [{{c_lat}}, {{c_lon}}],
+		zoom: 6,
+		layers: [OpenStreetMap]
+	});
+	var baseLayers = {
+		"OpenStreetMap": OpenStreetMap
+	};
+	L.control.layers(baseLayers).addTo(map);
+
+    var popup = L.popup();
+
+    function onMapClick(e) {
+        popup
+            .setLatLng(e.latlng)
+            .setContent("At " + e.latlng.toString())
+            .openOn(map);
+        L.marker(e.latlng).addTo(map).bindPopup("<b>Show Longitude and Latitude!</b><br />I am here and a popup . <br /> at" + e.latlng.toString()).openPopup();
+    }
+
+    map.on('click', onMapClick);
+    {% for o_item in o_items %}
+    {% for ox_item in o_item.getShips() %}
+    {% if ox_item.getJourneys().count()>0 %}
+    {% set o_current = ox_item.getJourneys()[0] %}
+    var polylinePoints__{{o_current.id}} = [
+        {% if o_current %}
+    {% for item in o_current.sc_points %}
+    [{{ item.latitude }}, {{ item.longitude }}],
+        {% endfor %}
+    {% endif %}
+  ];
+  var polyline__{{o_current.id}} = L.polyline(polylinePoints__{{o_current.id}}).addTo(map);
+
+    {% if o_current and o_current.getPoints().count()>0 %}
+        {% set item = o_current.getPoints()[o_current.getPoints().count()-1]%}
+        L.circleMarker([{{item.latitude}},{{item.longitude}}], {radius: 10, color: "red",opacity:0.8}).addTo(map);
+        {% set item = o_current.getPoints()[0]%}
+        map.panTo(new L.LatLng({{item.latitude}},{{item.longitude}}));
+        L.circleMarker([{{item.latitude}},{{item.longitude}}], {radius: 10, color: "green",opacity:0.8}).addTo(map);
+        var marker__{{o_current.id}} = new L.marker([{{item.latitude}},{{item.longitude}}], { opacity: 0.01 });
+        marker__{{o_current.id}}.bindTooltip("{{ox_item.ship_name}}", {permanent: true, offset: [0, 0] });
+        marker__{{o_current.id}}.addTo(map);
+        
+    {%else%}
+            {% set isGo = True%}
+            {% for o_current in ox_item.getJourneys() %}
+                  {% if isGo and o_current and o_current.getPoints().count()>0 %}
+                    {% set isGo = False%}
+                    {% set item = o_current.getPoints()[0]%}
+                    L.circleMarker([{{item.latitude}},{{item.longitude}}], {radius: 5, color: "red",opacity:0.9}).addTo(map);
+                    var marker__{{o_current.id}} = new L.marker([{{item.latitude}},{{item.longitude}}], { opacity: 0.01 });
+                    marker__{{o_current.id}}.bindTooltip('<span style="color:darkolivegreen;font-weight:thin">{{ox_item.ship_name}} - OFF</span>', {permanent: true, offset: [0, 0] });
+                    marker__{{o_current.id}}.addTo(map);
+                  {% endif %}  
+              {% endfor %}
+    {% endif %}
+    {% endif %}
+    {% endfor %}
+    {% endfor %}
+
+
+</script>
+
+<script>
+function setKingsatStatus(kingsatId, status) {
+    if (confirm('Are you sure you want to change the status of this Kingsat device?')) {
+        fetch(`/sc/kingsat_status/${kingsatId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token() }}'
+            },
+            body: JSON.stringify({
+                status: status
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload(); // Refresh the page to show updated status
+            } else {
+                alert('Error updating status: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error updating status');
+        });
+    }
+}
+</script>
+{% endblock %}

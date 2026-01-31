@@ -1,0 +1,6 @@
+Dear {{ user.username }}
+
+    username: {{ user.username }}
+    password: {{ password }}
+    {{ url_for('auth.login') }}
+Welcome

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block head %}
+{{ super() }}
+
+{% endblock %}
+{% block app_content %}
+<div class="col-md-12">
+    <h1>Danh mục</h1>
+    <div>
+        <form action="" method="POST" class="form" role="form" validate>
+            {{ form.domain_item_id }}
+            <div class="form-group">
+                {{ form.domain_name.label(class="form-control-label") }}
+                {{ form.domain_name(list="list-domain", class="form-control") }}
+                {% if form.domain_name.errors %}
+                    <div class="invalid-feedback">
+                        {% for error in form.domain_name.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.domain_item_name.label(class="form-control-label") }}
+                {{ form.domain_item_name(class="form-control") }}
+                {% if form.domain_item_name.errors %}
+                    <div class="invalid-feedback">
+                        {% for error in form.domain_item_name.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.icon_id.label(class="form-control-label") }}
+                {{ form.icon_id(class="form-control") }}
+            </div>
+            <div class="form-group">
+                {{ form.add(class="btn btn-primary") }}
+                {{ form.update(class="btn btn-primary") }}
+            </div>
+            <datalist id="list-domain">
+                {% for sc_domain in sc_domains %}
+                    <option>{{ sc_domain.name }}</option>
+                {% endfor %}
+            </datalist>
+        </form>
+        
+    </div>
+</div>
+<div class="col-md-12">
+    <h3>Danh sách Danh mục</h3>
+    {% include '_display_table.html' %}
+</div>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+
+<script>
+    function addDomain(data) {
+        $.ajax({
+            url: "",
+            type: 'post',
+            data: data,
+            success: function(res) {
+                if (res.success){
+                    console.log("add domain successfully")
+                    alert('Thêm thành công')
+                } else {
+                    console.log("add domain not successfully")
+                    alert('Thêm thất bại')
+                }
+            },
+            dataType: "json"
+        });
+    }
+</script>
+<script>
+    new DataTable('#example');
+    $("#add-domain").click(function(event) {
+        let domain_name = $("#domain-type").val().trim();
+        let domain_item_name = $("#item-name").val().trim();
+        if (domain_name == '' || domain_item_name == ''){
+            alert('Thêm thất bại');
+            return false;
+        }
+        data = {
+            domain_name: domain_name,
+            name: domain_item_name
+        }
+        addDomain(data);
+    })
+</script>
+{% endblock %}

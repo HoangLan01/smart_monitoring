@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+    
+    <div class="col-md-12"></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <p>
+            Add new contract?
+            <a href="{{ url_for('sc.contract', id=0) }}">Click to Add It</a></p>
+        <p>
+          Add new shipowner?
+          <a href="{{ url_for('sc.shipowner', id=0) }}">Click to Add It</a></p>
+    </div>
+    <div class="col-md-12"><h4>Seacom contracts</h4>
+        <table id="example" class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>Contract code</th>
+                <th>Ship owner</th>
+                <th>Username</th>
+                <th>Related Contracts</th>
+                <th>Related Ship</th>
+                <th>Telephones</th>
+                <th>Boxs</th>
+                <th>Contact</th>
+                <th>Attached files</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for contract in o_items %}
+                <td><a href="{{ url_for('sc.contract', id=contract.id)}}">{{contract.id}}</a></td>
+                <td><a href="{{ url_for('sc.contract', id=contract.id)}}">{{contract.code}}</a></td>
+                <td><b>{{contract.sc_shipowner.full_name}}</b>
+                </td>
+                <td>
+                  <span style="display: block;">{{contract.sc_shipowner.scmember.username}}</span>
+                </td>
+                <td>
+                  {% if contract.sc_shipowner.sc_contracts.count() > 0 %}
+                  {% for o_item in contract.sc_shipowner.sc_contracts %}
+                  <span style="display: block;">&nbsp;-&nbsp;{{o_item.code}} <a href="{{ url_for('sc.contract',id=o_item.id) }}">&rarr;</a></span>
+                      
+                  {% endfor%}
+                  {% endif %}
+                </td>
+                <td>
+                  {% if contract.sc_shipowner.sc_ships.count() > 0 %}
+                  {% for o_item in contract.sc_shipowner.sc_ships %}
+                  <span style="display: block;">&nbsp;-&nbsp;{{o_item.ship_name}} <a href="{{ url_for('sc.ship',id=o_item.id) }}">&rarr;</a></span>
+                      
+                  {% endfor%}
+                  {% endif %}
+                </td>
+                <td>
+                  {% for item in contract.sc_telephones %}
+                  <a href="{{ url_for('sc.cdr',id=item.id) }}"><span style="display: block;">{{ item.telephone_number }}</span></a>
+                  {% endfor %}
+
+                </td>
+                <td>
+                  {% for item in contract.sc_boxs %}
+                  <a href="{{ url_for('sc.box',id=item.id) }}"><span style="display: block;">{{ item.seacom_id }}</span></a>
+                  {% endfor %}
+
+                </td>
+                <td>
+                  {% for item in contract.sc_contacts %}
+                  <a href="{{ url_for('sc.contact',id=item.id) }}"><span style="display: block;">{{ item.fullname }}</span></a>
+                  {% endfor %}
+
+                </td>
+                <td>
+                  {% for item in contract.sc_attachments %}
+                {% if item.get_attachment_path() %}
+                <a href="{{item.get_attachment_path()}}" download>
+                    {{item.name}}
+                  </a><br />
+                {% endif %}
+            {% endfor %}
+
+                </td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+    
+                {{ pagination.links }}
+            </nav>
+        </div>
+</div>
+
+{% endblock %}

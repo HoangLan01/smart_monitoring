@@ -1,0 +1,27 @@
+{% extends "auth/base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12">
+        <h4 style="color: forestgreen;">{{ dept.name }}</h4>
+    </div>
+    {% if current_user.is_administrator() %}
+    <div class="col-md-12">
+        {{ wtf.quick_form(form) }}
+    </div>
+    {% endif %}
+    <div class="col-md-12"></div>
+</div>
+<div class="row">
+    
+    <div class="col-md-12">
+        <hr style="padding-top:30px">
+        <h5>Member(s)</h5>
+    </div>
+    <div class="col-md-12">
+        {% for member in dept.members %}
+        {% include 'auth/_member.html' %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

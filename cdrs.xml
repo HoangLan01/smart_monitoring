@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:x="urn:schemas-microsoft-com:office:excel">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>Daniel Jaggi</LastAuthor>
+  <LastPrinted>2008-04-24T11:34:44Z</LastPrinted>
+  <Created>2008-05-09T11:35:29Z</Created>
+  <LastSaved>2008-05-09T13:03:53Z</LastSaved>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>10005</WindowHeight>
+  <WindowWidth>20655</WindowWidth>
+  <WindowTopX>120</WindowTopX>
+  <WindowTopY>135</WindowTopY>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+  </Style>
+  <Style ss:ID="s63">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s64">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Bottom"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Font ss:Bold="1" ss:FontName="Arial" ss:Underline="Single" x:Family="Swiss"/>
+   <Interior/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s66">
+   <Alignment ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:LineStyle="Continuous" ss:Position="Bottom" ss:Weight="1"/>
+    <Border ss:LineStyle="Continuous" ss:Position="Left" ss:Weight="1"/>
+    <Border ss:LineStyle="Continuous" ss:Position="Right" ss:Weight="1"/>
+    <Border ss:LineStyle="Continuous" ss:Position="Top" ss:Weight="1"/>
+   </Borders>
+   <Font ss:Bold="1" ss:FontName="Arial" ss:Underline="Single" x:Family="Swiss"/>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s67">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:LineStyle="Continuous" ss:Position="Bottom" ss:Weight="1"/>
+    <Border ss:LineStyle="Continuous" ss:Position="Left" ss:Weight="1"/>
+    <Border ss:LineStyle="Continuous" ss:Position="Right" ss:Weight="1"/>
+    <Border ss:LineStyle="Continuous" ss:Position="Top" ss:Weight="1"/>
+   </Borders>
+   <Font ss:Bold="1" ss:FontName="Arial" ss:Underline="Single" x:Family="Swiss"/>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s68">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:LineStyle="Continuous" ss:Position="Bottom" ss:Weight="1"/>
+    <Border ss:LineStyle="Continuous" ss:Position="Left" ss:Weight="1"/>
+    <Border ss:LineStyle="Continuous" ss:Position="Right" ss:Weight="1"/>
+    <Border ss:LineStyle="Continuous" ss:Position="Top" ss:Weight="1"/>
+   </Borders>
+   <Font ss:Bold="1" ss:FontName="Arial" ss:Underline="Single" x:Family="Swiss"/>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s69">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <NumberFormat ss:Format="yyyy/mm/dd\ hh:mm"/>
+  </Style>
+  <Style ss:ID="s70">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Bottom"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s71">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Bottom"/>
+   <NumberFormat ss:Format="#,##0"/>
+  </Style>
+  <Style ss:ID="s72">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Bottom"/>
+   <NumberFormat ss:Format="Standard"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Details">
+  <Names>
+   <NamedRange ss:Name="_FilterDatabase" ss:RefersTo="=Details!R1C1:R1C16"/>
+  </Names>
+  <Table ss:DefaultColumnWidth="60" ss:ExpandedColumnCount="16" ss:ExpandedRowCount="7" ss:StyleID="s62" x:FullColumns="1" x:FullRows="1">
+   <Column ss:AutoFitWidth="0" ss:StyleID="s63" ss:Width="85.5"/>
+   <Column ss:AutoFitWidth="0" ss:StyleID="s62" ss:Width="90"/>
+   <Column ss:AutoFitWidth="0" ss:StyleID="s63" ss:Width="88.5"/>
+   <Column ss:AutoFitWidth="0" ss:StyleID="s63" ss:Width="82.5"/>
+   <Column ss:AutoFitWidth="0" ss:StyleID="s64" ss:Width="66.75"/>
+   <Column ss:AutoFitWidth="0" ss:StyleID="s64" ss:Width="88.5"/>
+   <Column ss:AutoFitWidth="0" ss:StyleID="s64" ss:Width="66.75"/>
+   <Column ss:AutoFitWidth="0" ss:StyleID="s64" ss:Width="63.75"/>
+   <Column ss:AutoFitWidth="0" ss:StyleID="s62" ss:Width="83.25"/>
+   <Column ss:AutoFitWidth="0" ss:StyleID="s62" ss:Width="85.5"/>
+   <Column ss:AutoFitWidth="0" ss:Span="1" ss:StyleID="s64" ss:Width="86.25"/>
+   <Column ss:AutoFitWidth="0" ss:Index="13" ss:StyleID="s62" ss:Width="91.5"/>
+   <Column ss:AutoFitWidth="0" ss:StyleID="s64" ss:Width="43.5"/>
+   <Column ss:AutoFitWidth="0" ss:StyleID="s64" ss:Width="76.5"/>
+   <Column ss:AutoFitWidth="0" ss:StyleID="s64" ss:Width="34.5"/>
+   <Row ss:StyleID="s65">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">Time</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">Acc. Number</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">Dest. Number</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Duration (sec)</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Status</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Dest. Name</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Dest. Type</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Timeband</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Charge Account</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Charge Tenant</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Tenant</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Account Name</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">Pref. Number</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Restr.</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Call Id</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Leg</Data><NamedCell ss:Name="_FilterDatabase"/></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="DateTime">2024-02-08T12:48:17.855</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0678900807</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0769927525</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">12.369</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">normal (cg)</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String"/></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">0.0</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">0.0</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String"/></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">tuanpv</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0678900807</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">no</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">sc1457847744440</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">A</Data></Cell>
+   </Row><Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="DateTime">2024-02-08T18:30:19.816</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0678903044</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0868113155</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">213.526</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">normal (cg)</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">National Long Distance</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">PSTN</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">P</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">10676.3</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">10676.3</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">customer</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">TC MERMAID</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0678903044</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">no</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">sc1457847744444</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">A</Data></Cell>
+   </Row><Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="DateTime">2024-02-08T18:58:38.988</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0678903044</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0902413189</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">488.133</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">normal (cg)</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">MobiFone 090</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Mobile</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">P</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">24406.7</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">24406.7</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">customer</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">TC MERMAID</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0678903044</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">no</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">sc2457847647131</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">A</Data></Cell>
+   </Row><Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="DateTime">2024-02-08T19:13:10.390</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0968100884</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0678903044</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">175.887</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">normal (cd)</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String"/></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">0.0</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">8794.35</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">System</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">GW : sip-trk-to-VIETTEL</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0968100884</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">no</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">sc1457847744445</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">A</Data></Cell>
+   </Row><Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="DateTime">2024-02-08T19:16:48.451</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">902413189</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">678903044</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">126.146</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">normal (cg)</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String"/></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">0.0</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">6307.3</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">System</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">GW: sip-trk-to-Mobifone</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">902413189</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">no</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">sc2457847647132</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">A</Data></Cell>
+   </Row><Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="DateTime">2024-02-09T06:37:59.521</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0678903044</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0977926057</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">227.025</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">normal (cg)</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Viettel 097</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Mobile</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">P</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">11351.2</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">11351.2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">customer</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">TC MERMAID</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0678903044</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">no</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">sc1457847744448</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">A</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Layout x:Orientation="Landscape"/>
+    <Header x:Margin="0.4921259845"/>
+    <Footer x:Margin="0.4921259845"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996" x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <FitToPage/>
+   <Print>
+    <ValidPrinterInfo/>
+    <PaperSizeIndex>9</PaperSizeIndex>
+    <Scale>70</Scale>
+    <HorizontalResolution>600</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+   </Print>
+   <Selected/>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+  <AutoFilter xmlns="urn:schemas-microsoft-com:office:excel" x:Range="R1C1:R1C16">
+  </AutoFilter>
+ </Worksheet>
+</Workbook>

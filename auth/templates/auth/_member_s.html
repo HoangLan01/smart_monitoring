@@ -1,0 +1,9 @@
+<div class="col-md-2">
+  <div style="width: fit-content;">
+      <a href="{{ url_for('auth.send_message', recipient=member.username) }}">
+          <img src="{{ member.avatar(128) }}" width="60" height="60" class="mr-3 mt-3 rounded-circle"
+              style="width:60px;margin-left:15px;">
+          <p style="text-align: center;"><b>{{ member.username }}</b></p>
+      </a>
+  </div>
+</div>

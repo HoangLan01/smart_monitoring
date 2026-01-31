@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4>
+    {% if rc %}
+        <h6>For {{rc.sc_contact.fullname}}:{{rc.sc_unit.name}}:{{rc.sc_request_type.name}}:{{rc.sc_warehouse.name}}</h6>
+    {% endif %}
+    </div>
+    <div class="col-4">
+        <br>
+        <hr>
+        {% if o_current.returned %}
+            <small><b>returned_date: </b></small>{{o_current.returned_date}}<br>
+            <small><b>returned_quantity: </b></small>{{o_current.quantity_return}}<br>
+            <small><b>note: </b></small>{{o_current.note}}<br>
+            <a href="{{url_for('sc.updaterequestformitem', rq_id=o_current.scRequestForm.id, id = o_current.id)}}?action=download" download="request_form_{{o_current.scRequestForm.id}}.docx"> <i class="fa fa-print"></i>&nbsp;&rightarrow;&nbsp;download</a><br>
+        {% else %}
+            {{ wtf.quick_form(form) }}
+        {% endif %}
+        <hr>
+        <p>
+            {% if back_url %}
+                <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+            {% else %}
+                <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+            {% endif %}
+            </p>
+    </div>
+    
+    <div class="col-4">
+        {% if rc%}
+        <br><span>added item(s)</span><br>
+        <table class="table table-sm">
+            <thead>
+              <tr>
+                <th><small>id</small></th>
+                <th><small>label</small></th>
+                <th><small>pn_model</small></th>
+                <th><small>sn</small></th>
+                <th><small>quantity</small></th>
+                <th><small>unit</small></th>
+                <th><small>manufacture</small></th>
+                <th><small>request_date</small></th>
+                <th><small>note</small></th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in rc.sc_request_form_items %}
+                {% set style = ''%}
+                {% if o_item.id == o_current.id %}
+                    {% set style = 'style="background-color: rgb(115, 222, 222);"'%} 
+                {% endif%}
+
+              <tr {{style|safe}}>
+                <td><small>{{o_item.id}}</small></td>
+                <td><small>{{o_item.label}}</small></td>
+                <td><small>
+                    {% if o_item.sc_equipmentx %}
+                        {{o_item.sc_equipmentx.pn_model}}
+                    {% else %}
+                        {{o_item.pn_model}}
+                    {% endif %}
+                </small>
+                </td>
+                <td><small>{{o_item.sn}}
+                {% if o_item.sc_equipmentx %}
+                    /{{o_item.sc_equipmentx.sn}}
+                {% endif %}</small></td>
+                <td><small>{{o_item.quantity}}
+                    {% if o_item.sc_equipmentx %}
+                        /{{o_item.sc_equipmentx.quantity}}
+                    {% endif %}
+                </small>
+                </td>
+                <td>
+                  <small>
+                    {% if o_item.sc_equipmentx %}
+                        {{o_item.sc_equipmentx.sc_caculation_unit.code}}
+                    {% else %}
+                        {{o_item.sc_caculation_unit.code}}
+                    {% endif %}
+                  </small>
+                </td>
+                <td><small>{{o_item.manufacture}}</small></td>
+                <td><small>{{o_item.request_date}}</small></td>
+                <td><small>
+                    {{o_item.note}}
+                    {% if o_item.scWarehouseInOutcode %}
+                        /XNK: {{o_item.scWarehouseInOutcode.code}}
+                    {% endif %}
+                </small></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        {% endif%}
+    </div>
+    <div class="col-4">
+        <br><small><a href="{{ url_for('sc.note',pars = '1/{}/{}'.format(o_current.id,0))}}"><i class="fa fa-plus" style="font-size:12px;color:blue"></i></small> add note</a>
+        <br>
+        <table class="table table-sm">
+            <thead>
+              <tr>
+                <th><small>id</small></th>
+                <th><small>note</small></th>
+                <th><small>date</small></th>
+                <th><small>contact</small></th>
+                <th><small>unit</small></th>
+                <th><small>request type</small></th>
+                <th><small>project</small></th>
+                <th><small>warehouse</small></th>
+                <th><small>state</small></th>
+                <th><small>Edit</small></th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_current.sc_notes|sort(attribute='id') %}
+              <tr>
+                <td><small>{{o_item.id}}</small></td>
+                <td><small>{{o_item.note}}</small></td>
+                <td><small>
+                    {% if o_item.note_date %}
+                    {{o_item.note_date.strftime('%d-%m-%Y')}}
+                    {% endif %}
+                </small></td>
+                <td><small>{{o_item.sc_contact.fullname}}</small></td>
+                <td><small>{{o_item.sc_unit.name}}</small></td>
+                <td><small>{{o_item.sc_request_type.name}}</small></td>
+                <td><small>{{o_item.sc_project.name}}</small></td>
+                <td><small>{{o_item.sc_warehouse.name}}</small></td>
+                <td>
+                    {% if o_item.state==1 %}<i class="fa fa-circle" style="font-size:12px;color:yellow"></i>{% endif %}
+                    {% if o_item.state==2 %}<i class="fa fa-circle" style="font-size:12px;color:blue"></i>{% endif %}
+                    {% if o_item.state==3 %}<i class="fa fa-circle" style="font-size:12px;color:gray"></i>{% endif %}
+                    {% if o_item.state==4 %}<i class="fa fa-circle" style="font-size:12px;color:green"></i>{% endif %}
+                </td>
+                <td><small><a href="{{ url_for('sc.note',pars = '1/{}/{}'.format(o_current.id,o_item.id))}}">edit</a></small></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <table class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>caption</th>
+                <th>sc_ship</th>
+                <th>From scmember</th>
+                <th>ON/OFF</th>
+                <th>Notify to:</th>
+                <th>edit</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_items %}
+              {% set temp_url = url_for(edit_url, id=o_item.id) %}
+              <tr>
+                <td>{{o_item.id}}</td>
+                <td>{{o_item.caption}}</td>
+                <td>{{o_item.sc_ship.ship_name}}</td>
+                <td>{{o_item.scmember.fullname}}</td>
+                <td>{{o_item.enable}}</td>
+                <td>
+                  {% for item in o_item.getMembers() %}
+                  <span style="display: block;">&nbsp;&nbsp;{{item.fullname}} <a href="{{ url_for('sc.member',id=item.id) }}">&rarr;</a></span>
+                  {% endfor %}
+                </td>
+                <td><a href="{{ temp_url }}">edit</a></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-12">
+          <p>
+              Add new SOS?
+              {% set temp_url = url_for(edit_url, id=0) %}
+              <a href="{{ temp_url }}">Click to Add It</a></p>
+          <p>
+      </div>
+        <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+                {{ pagination.links }}
+            </nav>
+        </div>
+</div>
+
+{% endblock %}

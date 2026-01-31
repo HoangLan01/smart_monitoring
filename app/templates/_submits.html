@@ -1,0 +1,55 @@
+{% if form %}
+{% if 'save' in form %}
+    {{ wtf.form_field(form.save, class='btn btn-success btn-sm') }}
+{%endif%}
+{% if 'produce' in form %}
+    {{ wtf.form_field(form.produce, class='btn btn-success btn-sm') }}
+{%endif%}
+{% if 'deliver' in form %}
+    {{ wtf.form_field(form.deliver, class='btn btn-success btn-sm') }}
+{%endif%}
+{% if 'archive' in form %}
+    {{ wtf.form_field(form.archive, class='btn btn-success btn-sm') }}
+{%endif%}
+{% if 'reject' in form %}
+    {{ wtf.form_field(form.reject, class='btn btn-success btn-sm') }}
+{%endif%}
+{% if 'review' in form %}
+    {{ wtf.form_field(form.review, class='btn btn-success btn-sm') }}
+{%endif%}
+{% if 'approve' in form %}
+    {{ wtf.form_field(form.approve, class='btn btn-success btn-sm') }}
+{%endif%}
+{% if 'publish' in form %}
+    {{ wtf.form_field(form.publish, class='btn btn-success btn-sm') }}
+{%endif%}
+{% if 'close' in form %}
+    {{ wtf.form_field(form.close, class='btn btn-success btn-sm') }}
+{%endif%}
+{%endif%}
+<!-- 
+    review
+    approve
+    publish
+    close
+    save    = states.draft.to(states.draft) | states.reviewing.to(states.reviewing)|states.approved.to(states.approved)|states.delivering.to(states.delivering)
+    review = states.draft.to(states.reviewing)
+    approve = states.reviewing.to(states.approved)
+    deliver = states.approved.to(states.delivering)
+    close = states.delivering.to(states.closed)
+    archive = states.closed.to(states.archived)
+    reject  = states.reviewing.to(states.rejected) | states.draft.to(states.rejected)
+
+
+    save    = states.draft.to(states.draft) | states.reviewing.to(states.reviewing)|states.approved.to(states.approved)|states.delivering.to(states.delivering)
+    review = states.draft.to(states.reviewing)
+    approve = states.reviewing.to(states.delivering)
+    deliver = states.delivering.to(states.closed)
+    archive = states.closed.to(states.archived)
+    reject  = states.reviewing.to(states.rejected) | states.draft.to(states.rejected)
+    save    = states.draft.to(states.draft) | states.publishing.to(states.publishing)
+    publish = states.draft.to(states.publishing)
+    close = states.publishing.to(states.closed)
+    archive = states.closed.to(states.archived)
+
+-->

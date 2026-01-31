@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block head %}
+{{ super() }}
+{% endblock %}
+
+{% block app_content %}
+<style>
+    .card h4 {
+        color: rgb(94, 108, 132);
+    }
+    .card b {
+        color: #403294;
+        background-color: #EAE6FF;
+        padding: 5px;
+        border-radius: 2.5px;
+        margin-bottom: 10px;
+    }
+    .card p {
+        margin-bottom: 0;
+    }
+</style>
+<div class="row" style="margin: 0;">
+    <div class="col-md-4 card" style="background-color: rgb(244, 245, 247); padding: 10px;">
+        <div>
+            <div style="text-align: center;">
+                <h4>Công việc cần làm</h4>
+            </div>
+            <div>
+                {% for task in to_do_tasks %}
+                <div class="card" style="padding: 10px;">
+                    <a href="#">
+                        <b>{{ task.title }}</b>
+                        <p><i>bắt đầu:</i> {{ task.start_date }}</p>
+                        <p><i>kết thúc:</i> {{ task.end_date }}</p>
+                        <p><i>người giám sát:</i> {{ task.assignee }}</p>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+            <div style="margin-top: 10px;">
+                <a href="{{ url_for('sc.sc_task', task_id=0, task_status=to_do_status_id) }}" type="button" class="btn btn-success btn-sm" style="color: white !important;"><i class="fas fa-plus">&nbsp;Thêm công việc</i></a>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="col-md-9" style="height: calc(100vh - 80px);" id="mapContainer"></div> -->
+    <div class="col-md-4 card" style="background-color: rgb(244, 245, 247); padding: 10px;">
+        <div>
+            <div style="text-align: center;">
+                <h4>Công việc đang triển khai</h4>
+            </div>
+            <div>
+                {% for task in in_progress_tasks %}
+                <div class="card" style="padding: 10px;">
+                    <a href="#">
+                        <b>{{ task.title }}</b>
+                        <p><i>bắt đầu:</i> {{ task.start_date }}</p>
+                        <p><i>kết thúc:</i> {{ task.end_date }}</p>
+                        <p><i>người giám sát:</i> {{ task.assignee }}</p>
+                    </a>                    
+                </div>
+                {% endfor %}
+            </div>
+            <div style="margin-top: 10px;">
+                <a href="#" type="button" class="btn btn-success btn-sm" style="color: white !important;"><i class="fas fa-plus"></i>&nbsp;Thêm công việc</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 card" style="background-color: rgb(244, 245, 247); padding: 10px;">
+        <div>
+            <div style="text-align: center;">
+                <h4>Công việc hoàn thành</h4>
+            </div>
+            <div>
+                {% for task in done_tasks %}
+                <div class="card" style="padding: 10px;">
+                    <a href="#">
+                        <b>{{ task.title }}</b>
+                        <p><i>bắt đầu:</i> {{ task.start_date }}</p>
+                        <p><i>kết thúc:</i> {{ task.end_date }}</p>
+                        <p><i>người giám sát:</i> {{ task.assignee }}</p>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+            <div style="margin-top: 10px;">
+                <a href="#" type="button" class="btn btn-success btn-sm" style="color: white !important;"><i class="fas fa-plus"></i>&nbsp;Thêm công việc</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+{% endblock %}

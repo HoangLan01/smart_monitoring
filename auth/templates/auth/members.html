@@ -1,0 +1,28 @@
+{% extends "auth/base.html" %}
+
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h1>Users</h1></div>
+    <div class="col-md-12">
+        {% for member in users %}
+        {% include 'auth/_member.html' %}
+        {% endfor %}
+    </div>
+    {% if current_user.is_administrator() %}
+    <div class="col-md-12">
+        <p>
+        Add new member?
+        <a href="{{ url_for('auth.add_member') }}">Click to Add It</a></p>
+    </div>
+    {% endif %}
+
+    <div class="col-md-12">
+        <nav aria-label="Page navigation example">
+
+            {{ pagination.links }}
+        </nav>
+    </div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>Time and Attendances</h1>
+    </div>
+    <div class="col-md-12">
+
+    </div>
+    <div class="col-md-12">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">id</th>
+                    <th scope="col">Username</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Today</th>
+                    <th scope="col"><i class="fa fa-plus" aria-hidden="true"></i></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for member in users %}
+                <tr>
+                    <th scope="row">{{ member.id }}</th>
+                    <td>{{ member.username }} ({{ member.email }})</td>
+                    <td>{% if member.department %}
+                        <a href="{{ url_for('auth.department', department_id=member.department_id) }}">
+                            Department: {{ member.department.name }}
+                        </a>
+                        {% else %}
+                        No department
+                        {% endif %}</td>
+                    {% if member.emp_records.first() %}
+                    <td>{{ member.emp_records.first().getStatus() }}</td>
+                    <td>
+                        <div class="progress">
+                            <div class="progress-bar bg-info" role="progressbar"
+                                style="width: {% if member.emp_records.first().getProgress() < 10 and member.emp_records.first().getStatus() %} 10% {% else %} {{ member.emp_records.first().getProgress() }}% {% endif %}"
+                                aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </td>
+                    {% else %}
+                    <td></td>
+                    <td></td>
+                    {% endif %}
+                    <td>
+                        {% if member.emp_records.count()>0 %}
+                        {% if member.emp_records.first().getStatus() or current_user.id == member.id %}
+                        <a type="button" class="btn btn-sm" href="{{ url_for('attendance', user_id=member.id) }}">
+                            <span class="label label-primary">
+                                CheckIn/Out
+                            </span>
+                        </a>
+                        {% else %}
+                        <a type="button" class="btn btn-sm" href="{{ url_for('faceid_user_id', user_id=member.id) }}">
+                            <span class="label label-primary">
+                                CheckIn by CAM
+                            </span>
+                        </a>
+                        {% endif %}
+                        {% else %}
+                        {% if current_user.id == member.id %}
+                        <a type="button" class="btn btn-sm" href="{{ url_for('attendance', user_id=member.id) }}">
+                            <span class="label label-primary">
+                                CheckIn/Out
+                            </span>
+                        </a>
+                        {% else %}
+                        <a type="button" class="btn btn-sm" href="{{ url_for('faceid_user_id', user_id=member.id) }}">
+                            <span class="label label-primary">
+                                CheckIn by CAM
+                            </span>
+                        </a>
+                        {% endif %}
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-12">
+        <div class="card-body">
+            <p class="card-text">
+            <h5>Your department</h5>
+            <div class="panel-body">
+                <ul class="basic-list image-list">
+                    {% for member in user.department.members %}
+                    {% if member.emp_records.count()>0 %}
+                    {% if member.emp_records.first().getStatus() %}
+                    <div class="float-left">
+                        <span>
+                            <a href="{{ url_for('auth.send_message', recipient=member.username) }}">
+                                <img src="{{ member.avatar(128) }}" width="60" height="60"
+                                    class="mr-3 mt-3 rounded-circle" style="width:60px;margin-left:15px;">
+                                <p><b>{{ member.username }}</b></p>
+                            </a>
+                        </span>
+                    </div>
+                    {% else %}
+                    <div class="float-left" style="opacity: 0.3;">
+                        <span>
+                            <a href="{{ url_for('auth.send_message', recipient=member.username) }}">
+                                <img src="{{ member.avatar(128) }}" width="60" height="60"
+                                    class="mr-3 mt-3 rounded-circle" style="width:60px;margin-left:15px;">
+                                <p><b>{{ member.username }}</b></p>
+                            </a>
+                        </span>
+                    </div>
+                    {% endif %}
+                    {% else %}
+                    <div class="float-left" style="opacity: 0.3;">
+                        <span>
+                            <a href="{{ url_for('auth.send_message', recipient=member.username) }}">
+                                <img src="{{ member.avatar(128) }}" width="60" height="60"
+                                    class="mr-3 mt-3 rounded-circle" style="width:60px;margin-left:15px;">
+                                <p><b>{{ member.username }}</b></p>
+                            </a>
+                        </span>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+            </p>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <nav aria-label="Page navigation example">
+
+            {{ pagination.links }}
+        </nav>
+    </div>
+</div>
+{% endblock %}

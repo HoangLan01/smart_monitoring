@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <h1>Visitor</h1>
+    </div>
+    <div class="col-md-5">
+        {{ wtf.quick_form(form) }}
+    </div>
+    <div class="col-md-7" style="overflow: auto; white-space: nowrap;">
+        {% for face128 in vt.face_encoding128s %}
+        <div style="display: inline-block; padding: 10px;">
+            <img src="{{url_for('static', filename='images/faces/face128/'+face128.id|string+'.jpg')}}" height="200" style="border-radius: 10px;">
+            {%set tmp = face128.timestamp|string%}
+            <p style="text-align: center; padding: 10px;"><i>{{tmp.split('.')[0]}}</i></p>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="col-md-12">
+        <h5>Events</h5>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">In</th>
+                    <th scope="col">Out</th>
+                    <th scope="col">Related Person</th>
+                    <th scope="col">Visit for</th>
+                    <th scope="col">Note</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for visitor_event in list_visitor_events %}
+                <tr
+                    onclick="window.location='/visitor_event/'+ '{{visitor_event.emp_visitor_id}}' + '?event_id={{visitor_event.id}}'">
+                    <td>{{visitor_event.id}}</td>
+                    <td>{{visitor_event.start_time}}</td>
+                    <td>{{visitor_event.end_time}}</td>
+                    <td>{{visitor_event.related_person.username}}</td>
+                    <td>{{visitor_event.content}}</td>
+                    <td>{{visitor_event.note}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+    <div class="col-md-12">
+        <nav aria-label="Page navigation example">
+
+            {{ pagination.links }}
+        </nav>
+    </div>
+    <a href="{{ url_for('visitor_event', visitor_id=vt.id, event_id=0) }}">Add Event</a>
+</div>
+{% endblock %}

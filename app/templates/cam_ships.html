@@ -1,0 +1,126 @@
+{% extends "cam/base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+{% include '_buttons.html' %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+</div>
+<div class="row" style="padding: 20px;">
+  {% for o_item in o_items %}
+  {% set temp_url = url_for(edit_url, id=o_item.id) %}
+  <div class="col-4 col-md-2">
+    <div style="width: fit-content;">
+        <a href="{{ temp_url }}">
+          {% if o_item.getLastInfor()['status']==0 %}
+                  <span style="display: block;text-align: center;">
+                    <i class="fa fa-circle" style="font-size:24px;color:red"></i><br>
+                  </span>
+                  {% else %}
+                  <span style="display: block;text-align: center;">
+                     <i class="fa fa-circle" style="font-size:24px;color:blue"></i>
+                  </span>
+                  {% endif %}
+            
+            <p style="text-align: center;"><small><b>{{ o_item.ship_name }}</b>
+              {% set sosON = o_item.sc_soss.filter_by(enable=True).count() %}
+<span class="badge badge-pill badge-danger" style="visibility: {% if sosON == 1 %}visible{% else %}hidden {% endif %};">
+                        SOS&nbsp;<i class="fas fa-bell"></i>
+</span>
+
+            </small></p>
+        </a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <table class="table">
+            <thead>
+              <tr>
+                <th>Infor</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_items %}
+              {% set temp_url = url_for(edit_url, id=o_item.id) %}
+              <tr>
+                <td>
+                  <span style="display: block;">
+                  id: {{o_item.id}}<br>
+                  {{o_item.sc_shipowner.full_name}}:{{o_item.ship_name}}
+                  imo: {{o_item.imo}}<br>
+                  mmsi: {{o_item.mmsi}}
+                </span>
+                <span style="display: block;">
+
+                  <a href="{{ temp_url }}"><i class="fa fa-folder-open" style="font-size:24px;color:black"></i>&rarr;</a>
+                </span>
+                </td>
+                <td>
+                  {% if o_item.getLastInfor()['status']==0 %}
+                  
+                    status: <i class="fa fa-check-circle" style="font-size:24px;color:red"></i><br>
+                  </span>
+                  {% else %}
+                  <span style="display: block;">
+                    status: <i class="fa fa-check-circle" style="font-size:24px;color:blue"></i>
+                  </span>
+                  {% endif %}
+                  {% if o_item.getLastInfor()['gnss_on']==0 %}
+                  <span style="display: block;">
+                    GPS: <i class="fa fa-check-circle" style="font-size:24px;color:red"></i><br>
+                  </span>
+                  {% else %}
+                  <span style="display: block;">
+                    GPS: <i class="fa fa-check-circle" style="font-size:24px;color:blue"></i>
+                  </span>
+                  {% endif %}
+                  {% if o_item.getLastInfor()['camera_on']==0 %}
+                  <span style="display: block;">
+                    Camera: <i class="fa fa-check-circle" style="font-size:24px;color:red"></i><br>
+                  </span>
+                  {% else %}
+                  <span style="display: block;">
+                    Camera: <i class="fa fa-check-circle" style="font-size:24px;color:blue"></i>
+                  </span>
+                  {% endif %}
+                  <span style="display: block;">
+                    last update time: {{o_item.getLastInfor()['lastupdate']}}
+                  </span>
+                  {% if o_item.getLastInfor()['lastimage']>0 %}
+                  <span style="display: block;">
+                    Last image:<br>
+                    <img loading="lazy" src="{{ url_for('image_img256', id = o_item.getLastInfor()['lastimage'] ) }}" width="256px">
+                  </span>
+                  {% endif %}
+                </td>
+                <td></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+                {{ pagination.links }}
+            </nav>
+        </div>
+        <div class="col-11">
+          <h5>MAP</h5>
+          <div id="map" style="min-height: 100vh; height: 100%;">
+          </div>
+        </div>
+        <div class="col-1" style="background-color: cadetblue;opacity:0.1;"></div>
+</div>
+{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="stylesheet" href="{{url_for('static', filename='leaflet/leaflet.css')}}">
+{% endblock %}

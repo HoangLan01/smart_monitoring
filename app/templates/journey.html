@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block scripts %}
+{{super()}}
+{% endblock %}
+{% block content %}
+<div class="container-fluid" style="padding-top: 70px;">
+    <div class="row">
+        <div class="col-sm-3">
+            <div class="col-md-12">
+                <div class="container" style="padding-top: 5px;">
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-info" role="alert">{{ message }}</div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+                {# application content needs to be provided in the app_content block #}
+                {% block app_content %}{% endblock %}
+                </div>
+            </div>
+            <div class="col-md-12">
+                <h4>Live</h4>
+            </div>
+            <div class="row" id="camera_liveupdate" style="overflow:scroll; height:80vh;">
+                {% if current_user.is_authenticated %}
+                {% for LastInfor in LastInfors %}
+                    {% if LastInfor[0] in allow_topics %}
+                        {% if LastInfor[2]!='gnss' %}
+                        <div class="col-md-6">
+                            <hr>
+                            {{LastInfor[1]}}:&nbsp;{{LastInfor[2]}}
+                            <img src="{{ url_for('image_img', id = LastInfor[3] ) }}" width="100%" style="width:100%;margin-left: 0px;">
+                            <br>
+                        </div>
+                        {% else %}
+                        <div class="col-md-12">
+                            <script>
+                                function myFunction_{{LastInfor[3]}}() {
+                                    console.log({{LastInfor[3]}});
+                                    var lt = String({{LastInfor[4]}});
+                                    var lg = String({{LastInfor[5]}});
+                                    var vessel_{{LastInfor[1]}} = L.marker([parseFloat(lt), parseFloat(lg)]).addTo(map).bindPopup("<b>MMSI: {{LastInfor[1]}}</b><br/>{{LastInfor[0]}}<br/>EW: {{LastInfor[6]}}<br/>NS: {{LastInfor[7]}}<br/>cog: {{LastInfor[8]}}<br/>spd: {{LastInfor[9]}}<br/>date: {{LastInfor[10]}}<br/>time: {{LastInfor[11]}}");
+                                    map.panTo(new L.LatLng(lt, lg));
+                                }
+                            </script>
+                            <hr>
+                                <b>date: {{LastInfor[10]}}&nbsp;time: {{LastInfor[11]}}</b>
+                                <button onclick="myFunction_{{LastInfor[3]}}()">GNSS_{{LastInfor[1]}}</button>
+                            <br>
+                        </div>
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div class="col-md-12">
+                <textarea id="live_update" style="display: none;">{{ url_for('live_update') }}</textarea>
+            </div>
+        </div>
+        <div class="col-sm-9">
+            <h5>MAP</h5>
+            <div id="map" style="min-height: 80vh; height: 100%;"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="stylesheet" href="{{url_for('static', filename='leaflet/leaflet.css')}}">
+{% endblock %}
+

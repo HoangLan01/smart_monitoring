@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if title %}{{ title }} - OSB seacom CloudCamera{% else %}Welcome to OSB Temas{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="padding-top: 50px;">
+    <div class="row">
+        <div class="col-sm-3">
+            <h5>Status</h5>
+            <div id='events'></div>
+
+        </div>
+        <div class="col-sm-9">
+            <h5>MAP</h5>
+            <div id="map" style="min-height: 78vh; height: 100%;"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{url_for('static', filename='leaflet/leaflet.css')}}">~
+{% endblock %}

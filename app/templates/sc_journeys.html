@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="container" style="padding-top: 50px;">
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <table id="example" class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>journey_name</th>
+                <th>start_date</th>
+                <th>end_date</th>
+                <th>enable</th>
+                <th>sc_ship_id</th>
+                <th>edit</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_items %}
+              {% set temp_url = url_for(edit_url, id=o_item.id) %}
+              <tr>
+                <td>{{o_item.id}}</td>
+                <td>{{o_item.journey_name}}
+                  <br />&nbsp;<span class="badge badge-success">{{o_item.sc_points.count()}} lnglat (s)</span>
+                  <br />&nbsp;<span class="badge badge-success">{{o_item.sc_photos.count()}} photos (s)</span>
+                </td>
+                <td>{{o_item.start_date}}</td>
+                <td>{{o_item.end_date}}</td>
+                <td>{{o_item.enable}}</td>
+                <td>
+                  {{o_item.sc_ship.ship_name}}
+                  <br>Ship owner: {{o_item.sc_ship.sc_shipowner.full_name}}
+                  <br>Ship captain: {{o_item.sc_ship.sc_captain.full_name}}
+                </td>
+                <td><a href="{{ temp_url }}">edit</a></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-12">
+          <p>
+              Add new journey?
+              {% set temp_url = url_for(edit_url, id=0) %}
+              <a href="{{ temp_url }}">Click to Add It</a></p>
+          <p>
+      </div>
+        <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+                {{ pagination.links }}
+            </nav>
+        </div>
+</div>
+</div>
+
+{% endblock %}

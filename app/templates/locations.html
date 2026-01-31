@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+
+{% block title %}
+{% if title %}{{ title }} - seacomCam{% else %}Welcome to seacomCam{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="padding-top: 70px;">
+    <div class="row">
+        <div class="col-sm-5">
+            <h5>{% if caption %}{{ caption }}{% endif %}</h5>
+            <div class="col-md-12 text-center">
+                <img id='loadingImg' class="center-block mx-auto" style='display:none;' src="{{ url_for('static', filename='images/loadingImg.gif') }}">
+            </div>
+            <div class="col-md-12">
+                <div class="container" style="padding-top: 5px;">
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-info" role="alert">{{ message }}</div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+                {# application content needs to be provided in the app_content block #}
+                {% block app_content %}{% endblock %}
+                </div>
+            </div>
+            <div class="col-md-12">
+                <table id="example" class="table">
+                  <thead>
+                    <tr>
+                      <th>id</th>
+                      <th>Name</th>
+                      <th>Topic/dossier Name</th>
+                      <th>Edit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for o_item in o_items %}
+                    {% set temp_url = url_for(edit_url, id=o_item.id) %}
+                    <tr>
+                      <td>{{o_item.id}}</td>
+                      <td style="width:30%">{{o_item.name}}</td>
+                      <td style="width:30%">
+                        {% if o_item.scTopic %}
+                        <a href="{{url_for('sc.topic', id =o_item.scTopic.id )}}">topic: {{o_item.scTopic.name}}</a>
+                        {% endif %}
+                      </td>
+                      <td><a href="{{ temp_url }}">edit</a></td>
+                    </tr>
+                    {% endfor %}
+            
+                  </tbody>
+                </table>
+              </div>
+              <div class="col-md-12">
+                <nav aria-label="Page navigation example">
+                  {{ pagination.links }}
+                </nav>
+              </div>
+            <div id="option-feature" style="display: none;">
+                <form id="form-upload-location" method="POST">
+                    {{ form.csrf_token }}
+                    <input class="form-control" id="latlg" minlength="10" name="latlg" type="text" value="" placeholder="latlg">
+                    <div class="btn-group">
+                        <input class="btn btn-primary btn-sm" id="sm_location" name="sm_location" type="submit" value="Add location">
+                    </div>
+                </form>            </div>
+            <div id='events'></div>
+
+
+        </div>
+        <div class="col-sm-7">
+            <h5>MAP</h5>
+            <div id="map" style="min-height: 85vh; height: 100%; max-height: 85vh;"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+
+{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{url_for('static', filename='leaflet/leaflet.css')}}">
+    <style>
+        .form-group .form-control .form-control-label{
+            padding: 0;
+            margin: 0;
+        }
+        .form-control-label{
+            padding: 0;
+            margin-bottom: 0.1rem;
+        }
+        .form-control{
+            padding: 0;
+            margin: 0;
+        }
+        .form-group{
+            margin-bottom: 0.5rem;
+        }
+    </style>
+
+{% endblock %}

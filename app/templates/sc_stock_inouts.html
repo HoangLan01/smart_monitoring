@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <table id="example" class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>Request Forms</th>
+                <th>XNK code</th>
+                <th>Description</th>
+                <th>Quantity</th>
+                <th>Contact/Unit</th>
+                <th>Request Return</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_items %}
+              <tr>
+                <td>{{o_item.id}}</td>
+                <td><small style="color: blue;"><b>{{o_item.scRequestForm.sc_request_type.name}}</b>: {{o_item.scRequestForm.code}}</small><br>
+                  {% set pars = '2/'+o_item.scRequestForm.id|string %}
+                  <img loading="lazy" src="{{ url_for('sc.qrcode', pars = pars ) }}" style="background-size:cover; background-position: center;border: 1px solid #bbb;max-width: 150px;"/><br>
+                  <a href="{{url_for('sc.requestform', id=o_item.scRequestForm.id)}}?action=download" download="request_form_{{o_item.scRequestForm.id}}.docx"> <i class="fa fa-print"></i>&nbsp;&rightarrow;&nbsp;download</a><br>
+                  [{{o_item.scRequestForm.arrow() |safe}}]
+                </td>
+                <td>
+                  {% if o_item.scWarehouseInOutcode %}
+                  <small style="color: blue;">{{o_item.scWarehouseInOutcode.code}}</small><br>
+
+                  <small>&nbsp;&RightArrow;&nbsp;</small>
+                  <a href="{{url_for('sc.warehouseinoutcode', rq_id = o_item.scRequestForm.id, id = o_item.scWarehouseInOutcode.id)}}?action=download" download="XNK_{{o_item.scWarehouseInOutcode.id}}.docx"> <i class="fa fa-print"></i></a>
+                  {% else %}
+                  --
+                  {% endif%}
+                </td>
+                <td>
+                  <small><b>warehouse: </b>{{o_item.scRequestForm.sc_warehouse.name}}</small><br>
+                  <small><b>label: </b>{{o_item.label}}</small><br>
+                  <small><b>pn_model: </b>{{o_item.pn_model}}</small><br>
+                  <small><b>sn: </b>{{o_item.sn}}</small><br>
+                  <small><b>manufacture: </b>{{o_item.manufacture}}</small><br>
+                  <small><b>oc: </b>{{o_item.oc}}</small><br>
+                  <small><b>sc_vendor: </b>{{o_item.sc_vendor.name}}</small><br>
+                  <small><b>sc_project: </b>{{o_item.scRequestForm.sc_project.name}}</small><br>
+                  <small><b>status: </b>{{o_item.sc_equipmentx_status.name}}</small><br>
+                  {% if o_item.scWarehouseInOutcode %}
+                  {% if o_item.scWarehouseInOutcode.update_date %}
+                  <small><b>in_out date: </b>{{o_item.scWarehouseInOutcode.update_date.strftime('%d-%m-%Y')}}</small><br>
+                  {% endif%}
+                  {% endif%}
+                </td>
+                <td>
+                  {% if o_item.quantity >0 %}
+                  <small>{{o_item.quantity}}</small><br></td>
+                  {% elif o_item.quantity_failure >0 %}
+                  <small style="font-weight: bold;color: red;">{{o_item.quantity_failure}} (missed)</small><br></td>
+                  {% elif o_item.quantity_return >0 %}
+                  <small style="font-weight: bold;color: blue;">{{o_item.quantity_return}} (returned)</small><br></td>
+                  {% endif%}
+                <td>
+                  <small><b>contact: </b>{{o_item.scRequestForm.sc_contact.fullname}}</small><br>
+                  <small><b>unit: </b>{{o_item.scRequestForm.sc_unit.name}}</small><br>
+                </td>
+                <td>
+                  {% if o_item.returned%}
+                  <small><b>[x] returned on</b>
+                    {% if o_item.returned_date %}
+                    &nbsp;{{o_item.returned_date.strftime('%d-%m-%Y')}}
+                    {% endif%}
+                    <br><a href="{{url_for('sc.updaterequestformitem', rq_id=o_item.scRequestForm.id, id = o_item.id)}}?action=download" download="request_form_{{o_item.scRequestForm.id}}.docx"> <i class="fa fa-print"></i>&nbsp;&rightarrow;&nbsp;download</a><br>
+                  </small><br>
+                  {% endif%}
+                  {% if o_item.return_enable or o_item.scRequestForm.sc_project.return_enable%}
+                  <small style="color: red;"><b>[x]</b>
+                    {% if o_item.scRequestForm.sc_project.return_enable %}
+                      belong to rented project
+                    {% endif%}
+                    {% if o_item.return_date %}
+                    &nbsp;on {{o_item.return_date.strftime('%d-%m-%Y')}}
+                    {% endif%}
+                  </small><br>
+                  {% else %}
+                    <small><b>[ ] no</b></small>
+                  {% endif%}
+                </td>
+                <td>
+                  {% for n_item in o_item.sc_notes|sort(attribute='id') %}
+                  {% set pars = '1/{}/{}'.format(o_item.id,n_item.id) %}
+                  <small>{{n_item.note}} | </small>
+                  <a href="{{ url_for('sc.note',pars = pars)}}">&RightArrow;</a><br>
+                  {% endfor%}
+                </td>
+                <td>
+                  {% set pars = '1/{}/{}'.format(o_item.id,0) %}
+                  <small><a href="{{url_for('sc.note', pars = pars)}}"><i class="fa fa-plus" style="font-size:12px;color:blue"></i></small> add note</a><br>
+                  {% if o_item.scWarehouseInOutcode.islock%}
+                  <small><a href="{{ url_for('sc.updaterequestformitem', rq_id = o_item.scRequestForm.id, id = o_item.id) }}"><i class="fa fa-edit" style="font-size:12px;color:blue"></i></small> update</a>
+                  {%else%}
+                  <small>Not locked yet. Please update Request Form</small><br>
+                  <a href="{{url_for('sc.requestform', id=o_item.scRequestForm.id)}}"> <i class="fa fa-edit"></i>&nbsp;&rightarrow;&nbsp;update</a><br>
+                  {% endif%}
+                </td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+                {{ pagination.links }}
+            </nav>
+        </div>
+</div>
+
+{% endblock %}

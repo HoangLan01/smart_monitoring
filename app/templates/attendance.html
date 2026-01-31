@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+{% if notification %}
+<div class="alert alert-info" role="alert">
+    <div class="row">
+        <div class="col-12 col-md-2">{{ notification[0]}}</div>
+        <div class="col-12 col-md-10" style="text-align: right;">{{ notification[1]}}</div>
+    </div>
+</div>
+{% endif %}
+<div class="row">
+    <div class="col-md-12">
+        <h5 style="padding: 12px;">Time and Attendance</h5>
+    </div>
+    <div class="col-md-4">
+        <div class="row">
+            <div class="card text-center" style="width:100%; margin: 12px;">
+                <div class="card-header">
+                    Punch in and out
+                </div>
+                <div class="card-body">
+                    <div class="btn-group">
+                        {{ wtf.quick_form(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="row">
+            <div class="card text-center" style="width:100%; margin: 12px;">
+                <div class="card-header">
+                    Information ({{ user.username}})
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                    <h5>Your department</h5>
+                    <div class="panel-body">
+                        <ul class="basic-list image-list">
+                            {% for member in user.department.members %}
+                            {% if member.emp_records.count()>0 %}
+                            {% if member.emp_records.first().getStatus() %}
+                            <div class="float-left">
+                                <span>
+                                    <a href="{{ url_for('auth.send_message', recipient=member.username) }}">
+                                        <img src="{{ member.avatar(128) }}" width="60" height="60"
+                                            class="mr-3 mt-3 rounded-circle" style="width:60px;margin-left:15px;">
+                                        <p><b>{{ member.username }}</b></p>
+                                    </a>
+                                </span>
+                            </div>
+                            {% else %}
+                            <div class="float-left" style="opacity: 0.3;">
+                                <span>
+                                    <a href="{{ url_for('auth.send_message', recipient=member.username) }}">
+                                        <img src="{{ member.avatar(128) }}" width="60" height="60"
+                                            class="mr-3 mt-3 rounded-circle" style="width:60px;margin-left:15px;">
+                                        <p><b>{{ member.username }}</b></p>
+                                    </a>
+                                </span>
+                            </div>
+                            {% endif %}
+                            {% else %}
+                            <div class="float-left" style="opacity: 0.3;">
+                                <span>
+                                    <a href="{{ url_for('auth.send_message', recipient=member.username) }}">
+                                        <img src="{{ member.avatar(128) }}" width="60" height="60"
+                                            class="mr-3 mt-3 rounded-circle" style="width:60px;margin-left:15px;">
+                                        <p><b>{{ member.username }}</b></p>
+                                    </a>
+                                </span>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    </p>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                    <table class="table">
+                        <tbody>
+                            {% for attend in attends %}
+                            <tr>
+                                <td>{{ attend }}</td>
+                                <td>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-info" role="progressbar"
+                                            style="width: {{ attends[attend] }}%" aria-valuenow="10" aria-valuemin="0"
+                                            aria-valuemax="100">
+                                        </div>
+                                    </div>
+                                </td>
+                                {% endfor %}
+                            </tr>
+                        </tbody>
+                    </table>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div id="holder" class="row"></div>
+
+    </div>
+</div>
+{% endblock %}

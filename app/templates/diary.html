@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+
+{% block title %}
+{% if title %}{{ title }} - seacom CloudCamera{% else %}Welcome to seacom CloudCamera{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="padding-top: 70px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <table id="example" class="table table-sm">
+                <thead>
+                  <tr>
+                      <th>id</th>
+                      <th>title</th>
+                      <th>content</th>
+                      <th>start_date</th>
+                      <th>end_date</th>
+                      <th>diary_status</th>
+                      <th style="text-align: center;">record</th>
+                      <th style="text-align: center;">Related record(s)</th>
+                      <th>equipment(s)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                {% for item in items %}
+                {% set o_item = item.scTopic %}
+                  <tr>
+                    <td>{{item.id}}</td>
+                    <td>{{item.title}}<br>
+                        <span>by: &nbsp;{{item.user.username}}</span>
+
+                    </td>
+                    <td>{{item.content}}</td>
+                    <td>{{item.start_date}}</td>
+                    <td>{{item.end_date}}</td>
+                    <td>{{item.sc_diary.name}}</td>
+                    <td>
+                        <small>{{o_item.name}}</small>
+                        <a href="{{ url_for('sc.topic', id = o_item.id) }}"><i class="fa fa-edit" style="color:green"></i></a><br>
+                        <small>status: &nbsp;{{o_item.sc_topic_status.name}}</small><br>
+                        <small>type: &nbsp;{{o_item.sc_topic_type.name}}</small><br>
+                        {% if o_item %}
+                        {% set pars = '1/'+o_item.id|string %}
+                        <img loading="lazy" src="{{ url_for('sc.qrcode', pars = pars ) }}" style="background-size:cover; background-position: center;border: 1px solid #bbb;max-width: 150px;"/>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% for item in o_item.getRelatedTopic()%}
+                        <span><a href="{{url_for('sc.topic', id = item.id)}}"> {{item.name}}</a></span><br>
+                        <small>status: &nbsp;{{item.sc_topic_status.name}}</small><br>
+                        <small>type: &nbsp;{{item.sc_topic_type.name}}</small><br>
+                        {% set pars = '1/'+item.id|string %}
+                        <img loading="lazy" src="{{ url_for('sc.qrcode', pars = pars ) }}" style="background-size:cover; background-position: center;border: 1px solid #bbb;max-width: 150px;"/><br>
+                        <hr>
+                    {% endfor%}
+                    </td>
+                    <td>
+                        {% for item in o_item.scEquipmentXscTopics %}
+                      <small><a href="{{ url_for('sc.equipmentX', id = item.sc_equipmentx.id) }}">[{{item.sc_equipmentx.label}}]</small> </a><br />
+                      {% set pars = '0/'+item.sc_equipmentx.id|string %}
+                      <img loading="lazy" src="{{ url_for('sc.qrcode', pars = pars ) }}" style="background-size:cover; background-position: center;border: 1px solid #bbb;max-width: 150px;"/><br>
+                      <small>sc_sn: {{item.sc_equipmentx.sn}}</small><br>
+                      <small>sc_warehouse: {{item.sc_equipmentx.sc_warehouse.name}}</small><br>
+                      <small>sc_internal_unit: {{item.sc_equipmentx.sc_unit.name}}</small><br>
+                      <small>sc_vendor: {{item.sc_equipmentx.sc_vendor.name}}</small><br>
+                      <small>sc_status: {{item.sc_equipmentx.sc_equipmentx_status.name}}</small><br>
+                      <small>sc_contract: {{item.sc_equipmentx.sc_contract.code}}</small><br>
+                      <hr>
+                      {% endfor %}
+                    </td>
+                   </tr>
+                {% endfor %}
+                  
+                </tbody>
+            </table>
+            
+        </div>
+    </div>
+</div>
+{% endblock %}

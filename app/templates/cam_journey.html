@@ -1,0 +1,186 @@
+{% extends "cam/base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block content %}
+<div class="container-fluid" style="padding-top: 60px;">
+    {% include '_buttons.html' %}
+    <div class="row">
+        <div class="col-md-12" style="background-color: rgb(239, 247, 241);">
+            <div class="row">
+                <div class="col-md-12">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                    {% for category, message in messages %}
+                    {% if category != 'message' %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% else %}
+                    <div class="alert alert-info">{{ message }}</div>
+                    {% endif %}
+                    {% endfor %}
+                    {% endif %}
+                    {% endwith %}
+                    {# application content needs to be provided in the app_content block #}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <h5>
+                        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+                    </h5>
+                </div>
+                <div class="col-md-12">
+                    &nbsp;Name: {{o_current.journey_name}}
+                  <br />&nbsp;start_date: {{o_current.start_date}}
+                  <br />&nbsp;end_date: {{o_current.end_date}}
+                  <br />&nbsp;{{o_current.sc_ship.ship_name}}
+                  <br />&nbsp;Ship owner: {{o_current.sc_ship.sc_shipowner.full_name}}
+                  <br />&nbsp;Ship captain: {{o_current.sc_ship.sc_captain.full_name}}
+                  <br />&nbsp;<span class="badge badge-success">{{o_current.sc_points.count()}} lnglat (s)</span>
+                  <br />&nbsp;<span class="badge badge-success">{{o_current.sc_photos.count()}} photos (s)</span>
+                </div>
+                <div class="col-md-12"></div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <hr>
+                    <p>
+                    {% if back_url %}
+                        <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+                    {% else %}
+                        <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+                    {% endif %}
+                    </p>
+                </div>
+                <div class="col-md-12">
+                    <h4>List of Photos</h4>
+                    {% if o_current %}
+                    {% for item in o_current.sc_photos %}
+                    
+                    <img loading="lazy" id="image{{item.external_i}}" src={{ url_for('image_img', id = item.external_id ) }} class="rounded" alt="Cinque Terre" width="64"> 
+
+                    {% endfor%}
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-11">
+            <h5>MAP</h5>
+            <div id="map" style="height: 45vh;"></div>
+        </div>
+        <div class="col-1" style="background-color: cadetblue;opacity:0.1;">
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="{{url_for('static', filename='leaflet/leaflet.css')}}">
+<style>
+</style>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{url_for('static', filename='leaflet/leaflet.js')}}"></script>
+<script>
+function enlargeImage(imgElement){
+    // window.alert("Hi, I'm going to enlarge this image: "+imgElement.style.width );
+    if (imgElement.style.width != "100%"){
+        imgElement.style.width = "100%"
+    } else {
+        imgElement.style.width = "64px";
+    }
+    // create modal with <img src="imgElement.src">
+}
+
+var imageNodes = document.getElementsByTagName('img');
+for (var i=0; i<imageNodes.length; i++)
+{          
+    imageNodes[i].addEventListener('click', function() {
+        enlargeImage(this);
+    });
+}
+var OpenStreetMap = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; oMap teams'});
+    {% set c_lat = 16.7806659 %}
+    {% set c_lon = 108.9448516 %}
+    {% if o_current and o_current.getPoints().count()>0 %}
+    {% set item = o_current.getPoints()[0]%}
+    {% set c_lat = item.latitude %}
+    {% set c_lon = item.longitude %}
+    {% endif %}
+
+	var map = L.map('map', {
+		center: [{{c_lat}}, {{c_lon}}],
+		zoom: 6,
+		layers: [OpenStreetMap]
+	});
+	var baseLayers = {
+		"OpenStreetMap": OpenStreetMap
+	};
+	L.control.layers(baseLayers).addTo(map);
+
+    var popup = L.popup();
+
+    function onMapClick(e) {
+        popup
+            .setLatLng(e.latlng)
+            .setContent("At " + e.latlng.toString())
+            .openOn(map);
+        L.marker(e.latlng).addTo(map).bindPopup("<b>Show Longitude and Latitude!</b><br />I am here and a popup . <br /> at" + e.latlng.toString()).openPopup();
+    }
+
+    map.on('click', onMapClick);
+
+    var polylinePoints = [
+        {% if o_current %}
+    {% for item in o_current.sc_points %}
+    [{{ item.latitude }}, {{ item.longitude }}],
+        {% endfor %}
+    {% endif %}
+  ];
+  var polyline = L.polyline(polylinePoints).addTo(map);
+
+    {% if o_current and o_current.getPoints().count()>0 %}
+        {% set item = o_current.getPoints()[0]%}
+        L.circleMarker([{{item.latitude}},{{item.longitude}}], {radius: 10, color: "green",opacity:0.8}).addTo(map);
+        {% set item = o_current.getPoints()[o_current.getPoints().count()-1]%}
+        L.circleMarker([{{item.latitude}},{{item.longitude}}], {radius: 10, color: "red",opacity:0.8}).addTo(map);
+    {% endif %}
+
+    
+
+    {% if o_current %}
+                    {% for item in o_current.sc_photos %}
+                    {% if item.sc_point %}
+                    
+                    var greenIcon = L.icon({
+                        
+    iconUrl: '{{ url_for('image_img', id = item.external_id ) }}',
+    // shadowUrl: '{{ url_for('image_img256', id = item.external_id ) }}',
+
+    iconSize:     [64, 64], // size of the icon
+    shadowSize:   [64, 64], // size of the shadow
+    iconAnchor:   [22, 22], // point of the icon which will correspond to marker's location
+    shadowAnchor: [4, 62],  // the same for the shadow
+    popupAnchor:  [-3, -76] // point from which the popup should open relative to the iconAnchor
+});
+L.marker([{{item.sc_point.latitude}}, {{item.sc_point.longitude}}], {icon: greenIcon}).addTo(map);
+                     
+                    
+                    
+                    {% endif %}
+                    {% endfor%}
+                    {% endif %}
+    
+
+</script>
+
+
+{% endblock %}

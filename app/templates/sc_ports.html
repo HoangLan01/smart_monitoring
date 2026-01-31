@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <table id="example" class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>address</th>
+                <th>province</th>
+                <th>latitude</th>
+                <th>type</th>
+                <th>province</th>
+                <th>edit</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_items %}
+              {% set temp_url = url_for(edit_url, id=o_item.id) %}
+              <tr>
+                <td>{{o_item.id}}</td>
+                <td>{{o_item.name}}</td>
+                <td>{{o_item.address}}</td>
+                <td>{{o_item.latitude}}</td>
+                <td>{{o_item.longitude}}</td>
+                <td>{{o_item.type}}</td>
+                <td>{{o_item.sc_city_province.name}}</td>
+                <td><a href="{{ temp_url }}">edit</a></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6">
+          <div class="row">
+            <div class="col-11">
+              <h5>MAP</h5>
+              <div id="map" style="height: 80vh;"></div>
+            </div>
+            <div class="col-1" style="background-color: cadetblue;opacity:0.1;">
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <p>
+              Add new port?
+              {% set temp_url = url_for(edit_url, id=0) %}
+              <a href="{{ temp_url }}">Click to Add It</a></p>
+          <p>
+      </div>
+        <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+                {{ pagination.links }}
+            </nav>
+        </div>
+</div>
+
+{% endblock %}
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="{{url_for('static', filename='leaflet/leaflet.css')}}">
+<style>
+</style>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script src="{{url_for('static', filename='leaflet/leaflet.js')}}"></script>
+<script>
+  var OpenStreetMap = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; oMap teams'});
+    {% set c_lat = 16.7806659 %}
+    {% set c_lon = 108.9448516 %}
+	var map = L.map('map', {
+		center: [{{c_lat}}, {{c_lon}}],
+		zoom: 6,
+		layers: [OpenStreetMap]
+	});
+	var baseLayers = {
+		"OpenStreetMap": OpenStreetMap
+	};
+	L.control.layers(baseLayers).addTo(map);
+
+    var popup = L.popup();
+
+    function onMapClick(e) {
+        popup
+            .setLatLng(e.latlng)
+            .setContent("At " + e.latlng.toString())
+            .openOn(map);
+        L.marker(e.latlng).addTo(map).bindPopup("<b>Show Longitude and Latitude!</b><br />I am here and a popup . <br /> at" + e.latlng.toString()).openPopup();
+    }
+    map.on('click', onMapClick);
+    {% for o_item in o_items %}
+            L.circleMarker([{{o_item.latitude}},{{o_item.longitude}}], {radius: 10, color: "CadetBlue",opacity:0.8}).addTo(map);
+            var marker__{{o_item.id}} = new L.marker([{{o_item.latitude}},{{o_item.longitude}}], { opacity: 0.01 });
+            marker__{{o_item.id}}.bindTooltip('<span style="color:darkolivegreen;font-weight:thin; font-size:10px;"><i class="fa fa-anchor fa-lg" aria-hidden="true"></i>&nbsp;{{o_item.name}}</span>', {permanent: true, offset: [0, 0], opacity: 0.75, });
+            marker__{{o_item.id}}.addTo(map);
+    {% endfor %}
+
+
+</script>
+{% endblock %}

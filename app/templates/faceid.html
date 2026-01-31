@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>Quick Check</h1>
+    </div>
+    <div class="col-md-12">
+        {{ wtf.quick_form(form) }}
+    </div>
+    <div class="col-md-12">
+        {% for department in departments %}
+            {% set users = department.members %}
+            <h2>{{department.name}}</h2>
+            <div class="row">
+            {% for member in users %}
+            {% if member.emp_records.count()>0 %}
+                {% if member.emp_records.first().getStatus() %}
+                <div class="col-md-1">
+                    <div style="width: fit-content;">
+                        <a href="{{ url_for('faceid_user_id', user_id=member.id) }}">
+                            <img src="{{ member.avatar(128) }}" width="60" height="60" class="mr-3 mt-3 rounded-circle"
+                                style="width:60px;margin-left:15px;">
+                            <p style="text-align: center;"><b>{{ member.username }}</b></p>
+                        </a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-md-1" style="opacity: 0.3;">
+                    <div style="width: fit-content;">
+                        <a href="{{ url_for('faceid_user_id', user_id=member.id) }}">
+                            <img src="{{ member.avatar(128) }}" width="60" height="60" class="mr-3 mt-3 rounded-circle"
+                                style="width:60px;margin-left:15px;">
+                            <p style="text-align: center;"><b>{{ member.username }}</b></p>
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+                {% else %}
+                <div class="col-md-1" style="opacity: 0.3;">
+                    <div style="width: fit-content;">
+                        <a href="{{ url_for('faceid_user_id', user_id=member.id) }}">
+                            <img src="{{ member.avatar(128) }}" width="60" height="60" class="mr-3 mt-3 rounded-circle"
+                                style="width:60px;margin-left:15px;">
+                            <p style="text-align: center;"><b>{{ member.username }}</b></p>
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

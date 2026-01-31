@@ -1,0 +1,32 @@
+#music-icon{
+    height: 100px;
+    width: 100px;
+    border-radius: 100%;
+}
+
+.info{
+    margin-left: 40px;
+    width: 100%;
+}
+
+.info h3{
+    margin-bottom: 10px;
+}
+
+.control-bar{
+    margin-top: 30px;
+}
+
+.control-bar img{
+    height: 50px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.timecode{
+    position: relative;
+    margin-top: -13px;
+    float: right;
+    right: 100px;
+    top: 0px;
+}

@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12">
+        <span>{% if caption %}{{ caption }} {% else %}Empty{% endif %}</span>
+    
+    
+    </div>
+
+
+    <div class="col-md-12">
+        <hr>
+        <form action="" method="post" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            {{ wtf.form_errors(form, hiddens="only") }}
+            <div class="row">
+                <div class="col col-3">
+                    {{ wtf.form_field(form.label, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.pn_model, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sn, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.HScodeID, class="form-control form-control-sm") }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_caculation_unit_id, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.quantity, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.stock_node, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_contact_id, class="form-control form-control-sm") }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col col-3">
+                    {{ wtf.form_field(form.manufacture_date, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.warranty_startdate, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.warranty_enddate, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.update_date, class="form-control form-control-sm") }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col col-3">
+                    {{ wtf.form_field(form.manufacture, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.oc, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_supply_type_id, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_equipmentx_status_id, class="form-control form-control-sm") }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_warehouse_id, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.position, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.rack, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.note, class="form-control form-control-sm") }}
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_vendor_id, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_unit_id, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_project_id, class="form-control form-control-sm") }}
+                </div>
+                <div class="col col-3">
+                    {{ wtf.form_field(form.sc_contract_id, class="form-control form-control-sm") }}
+                </div>
+                
+            </div>
+            <hr>
+            <div class="form-group">
+                {{ wtf.form_field(form.submit, class='btn btn-success btn-sm') }}
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-6">
+        <hr>
+        <p>
+            {% if back_url %}
+                <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+            {% else %}
+                <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+            {% endif %}
+        </p>
+        <hr>
+        {% if o_current%}
+        <small><a href="{{ url_for('sc.note',pars = '0/{}/{}'.format(o_current.id,0))}}"><i class="fa fa-plus" style="font-size:12px;color:blue"></i></small> add note</a>
+        {% endif %}
+        <p>
+            {% if o_current%}
+            <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th><small>id</small></th>
+                    <th><small>note</small></th>
+                    <th><small>date</small></th>
+                    <th><small>contact</small></th>
+                    <th><small>unit</small></th>
+                    <th><small>request type</small></th>
+                    <th><small>project</small></th>
+                    <th><small>warehouse</small></th>
+                    <th><small>state</small></th>
+                    <th><small>Edit</small></th>
+                  </tr>
+                </thead>
+                <tbody>
+                {% for o_item in o_current.scNotes|sort(attribute='id') %}
+                  <tr>
+                    <td><small>{{o_item.id}}</small></td>
+                    <td><small>{{o_item.note}}</small></td>
+                    <td><small>
+                        {% if o_item.note_date %}
+                        {{o_item.note_date.strftime('%d-%m-%Y')}}
+                        {% endif %}
+                    </small></td>
+                    <td><small>{{o_item.sc_contact.fullname}}</small></td>
+                    <td><small>{{o_item.sc_unit.name}}</small></td>
+                    <td><small>{{o_item.sc_request_type.name}}</small></td>
+                    <td><small>{{o_item.sc_project.name}}</small></td>
+                    <td><small>{{o_item.sc_warehouse.name}}</small></td>
+                    <td>
+                        {% if o_item.state==1 %}<i class="fa fa-circle" style="font-size:12px;color:yellow"></i>{% endif %}
+                        {% if o_item.state==2 %}<i class="fa fa-circle" style="font-size:12px;color:blue"></i>{% endif %}
+                        {% if o_item.state==3 %}<i class="fa fa-circle" style="font-size:12px;color:gray"></i>{% endif %}
+                        {% if o_item.state==4 %}<i class="fa fa-circle" style="font-size:12px;color:green"></i>{% endif %}
+                    </td>
+                    <td><small><a href="{{ url_for('sc.note',pars = '0/{}/{}'.format(o_current.id,o_item.id))}}">edit</a></small></td>
+                   </tr>
+                {% endfor %}
+                  
+                </tbody>
+              </table>
+            {% endif%}
+        </p>
+
+    </div>
+    <div class="col-2">
+        <hr>
+        <h5>QRcode</h5>
+        {% if o_current %}
+        <img loading="lazy" src="{{ url_for('sc.qrcode', pars = o_current.id ) }}" style="background-size:cover; background-position: center;border: 1px solid #bbb;max-width: 150px;"/>
+        {% endif %}
+        <br>
+        <hr>
+        {% if rfs and o_current %}
+        <span style="font-weight: bold;">add to request form(s):</span><br>
+        {% for item in rfs %}
+        <a href="{{url_for('sc.requestformitem', rq_id=item.id, id=0)}}?eq_id={{o_current.id}}">{{item.code}} - {{item.sc_contact.fullname}}</a><br>
+
+        {% endfor %}
+        {% endif %}
+    </div>
+    <div class="col-2">
+        <hr>
+        <h5>Related Dossiers/Records</h5>
+        {% if o_current %}
+            {% for item in o_current.scEquipmentXscTopics %}
+                <a href="{{ url_for('sc.topic', id = item.sc_topic_id) }}">&rightarrow;{{item.scTopic.id}}. {{item.scTopic.name}}</a><br />
+                {% set x_topic = item.scTopic %}
+                <small><b>Equipment(s): </b></small><br>
+                {% for x_item in x_topic.scEquipmentXscTopics %}
+                <a href="{{ url_for('sc.equipmentX', id = x_item.sc_equipmentx_id) }}"><small>&nbsp;&plus; {{x_item.sc_equipmentx.id}} {{x_item.sc_equipmentx.sn}} {{x_item.sc_equipmentx.label}}</small></a><br>
+                {% endfor %}
+            {% endfor %}
+        {% endif %}
+    </div>
+    <div class="col-2">
+        <hr>
+        <h5>Related file(s)</h5>
+        {% if o_current %}
+            {% for item in o_current.scEquipmentXscTopics %}
+                {% set x_topic = item.scTopic %}
+                {% for item in x_topic.scAttachments.filter_by(enable=True).all() %}
+                    - <a href="{{item.get_attachment_path()}}" target = "_blank">{{item.name}}</a><br>
+                {% endfor%}
+            {% endfor %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

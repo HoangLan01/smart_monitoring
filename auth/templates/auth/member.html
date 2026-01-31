@@ -1,0 +1,13 @@
+{% extends "auth/base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>Member</h4></div>
+    <div class="col-md-12"><h2>
+        <img src="{{ edituser.avatar(128) }}" width="120" height="120" class="mr-3 mt-3 rounded-circle"
+        style="width:120px;margin-left:15px;">
+    </h2>
+        {{ wtf.quick_form(form) }}</div>
+    <div class="col-md-12"></div>
+</div>
+{% endblock %}

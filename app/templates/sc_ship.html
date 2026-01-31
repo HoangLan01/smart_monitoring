@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+    <div class="col-md-12">
+        {{ wtf.quick_form(form) }}
+    </div>
+    <div class="col-md-12"></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <hr>
+                <p>
+                    {% if back_url %}
+                        <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+                    {% else %}
+                        <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+                    {% endif %}
+                    </p>
+    </div>
+    <div class="col-md-12"><h4>Contract list</h4>
+        {% if o_current.sc_boxs.count() > 0 %}
+                  <span style="display: block;">Contracts List:</span>
+                  {% for o_item in o_current.sc_boxs %}
+                  <span style="display: block;">&nbsp;-&nbsp;{{o_item.seacom_id}} <a href="{{ url_for('sc.box',id=o_item.id) }}">&rarr;</a></span>
+                      
+                  {% endfor%}
+                  {% else %}
+                  No seacom BOX <a href="{{ url_for('sc.boxs') }}">(+) add</a>
+                  {% endif %}
+    </div>
+</div>
+
+{% endblock %}

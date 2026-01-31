@@ -1,0 +1,38 @@
+<div style="margin-top: 10px;">
+    <h5>Images</h5>
+    <div style="overflow: auto; white-space: nowrap;">
+        <div id="images">
+            {% if o_current %}
+            {% for item in o_current.scPhotos.filter_by(enable=True).all() %}
+                <img src="{{ url_for('image_img', id = item.external_id ) }}" style="background-size:cover; background-position: center;border: 1px solid #bbb;width: 20%;"/>
+                <a href="?image_id={{item.id}}" onclick="return confirm('Are you sure to delete image?')" style="display: inline-block;">&nbsp;&rarr;&nbsp;delete</a>
+            {% endfor%}
+            {% endif %}
+        </div>
+    </div>
+    <h6>Images Preview</h6>
+    <div id="show_images"></div>
+    <div class="form-group" style="margin-top: 10px;">
+        <form id="form-upload-images" method="POST" enctype="multipart/form-data">
+            {{ form.csrf_token }}
+            <input class="form-control-file" id="images_upload" multiple="" name="images_upload" type="file" accept="image/*">
+            <div class="btn-group">
+                <input class="btn btn-primary btn-sm" id="sm_img" name="sm_img" type="submit" value="Update Images">
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    const ImagesSelector = document.getElementById("images_upload");
+    ImagesSelector.addEventListener("change", (event) => {
+        const fileList = event.target.files;
+        console.log(fileList);
+        if (fileList.length > 0)
+            $("#show_images").find('div').remove();
+        for (let index = 0; index < fileList.length; index++){
+            var url = URL.createObjectURL(fileList[index]);
+            var el = '<img src="'+url+'" style="background-size:cover; background-position: center;border: 1px solid #bbb;max-width: 20%;"/>'
+            $("#show_images").append(el);
+        }
+    });
+</script>

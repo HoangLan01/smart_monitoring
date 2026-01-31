@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+
+{% block title %}
+{% if title %}{{ title }} - seacom CloudCamera{% else %}Welcome to seacom CloudCamera{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="padding-top: 70px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <h5>result for: {{querystring}}</h5>
+            <table id="example" class="table table-sm">
+                <thead>
+                  <tr>
+                      <th>key</th>
+                      <th>value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                {% for key, value in data.items() %}
+                  <tr>
+                    <td>{{key}}</td> 
+                    <td>{{value}}</td>
+                   </tr>
+                {% endfor %}
+                  
+                </tbody>
+            </table>
+            
+        </div>
+    </div>
+</div>
+{% endblock %}

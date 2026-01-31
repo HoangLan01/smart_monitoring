@@ -1,0 +1,35 @@
+<div class="col-md-12">
+    <hr>
+    <p>
+    <h3>Check in/out status</h3>
+    </p>
+    <hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</div>
+<div class="col-md-12">
+    {% for department in depts %}
+    {% set users = department.members %}
+    <h2>{{department.name}}</h2>
+    <div class="row">
+        {% for member in users %}
+        <div class="col-md-1">
+            <div style="width: fit-content;">
+                <a href="">
+                    <img src="{{ member.avatar(128) }}" width="60" height="60" class="mr-3 mt-3 rounded-circle"
+                        style="width:60px;margin-left:15px;">
+                    <p style="text-align: center;"><b>{{ member.username }}</b></p>
+                </a>
+            </div>
+        </div>
+        <div class="col-md-1" style="opacity: 0.3;">
+            <div style="width: fit-content;">
+                <a href="">
+                    <img src="{{ member.avatar(128) }}" width="60" height="60" class="mr-3 mt-3 rounded-circle"
+                        style="width:60px;margin-left:15px;">
+                    <p style="text-align: center;"><b>{{ member.username }}</b></p>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>

@@ -1,0 +1,46 @@
+<div style="margin-top: 10px;">
+    <h5>Locations</h5>
+    <div style="overflow: auto; white-space: nowrap;">
+        <div id="locations" style="max-height: 100px;;">
+            Location (s) list
+            {% if o_current %}
+            {% for item in o_current.scLocations %}
+                <p><small>- {{item.name}} <a href="{{url_for('sc.location', id=item.id)}}"><i class="fa fa-edit" style="color:green"></i></a></small></p>
+            {% endfor%}
+            {% endif %}
+        </div>
+    </div>
+    <hr>
+    <div class="form-group" style="margin-top: 10px;">
+        <form id="form-upload-location" method="POST">
+            {{ form.csrf_token }}
+            <input class="form-control" id="name" minlength="5" name="name" type="text" value="" placeholder="name">
+            <input class="form-control" id="latlg" minlength="10" name="latlg" type="text" value="" placeholder="latlg">
+            <div class="form-group ">
+                <label class="form-control-label" for="icon">icon</label>
+                <select class="form-control" id="icon" name="icon">
+                    <option value="1">normal_anten.png</option>
+                    <option value="2">normal_building.png</option>
+                    <option value="3">normal_place.png</option>
+                    <option value="4">normal_bts.png</option>
+                    <option value="5">normal_cabin.png</option>
+                    <option value="6">normal_NOC.png</option>
+                    <option value="7">normal_tower.png</option>
+                    <option value="8">normal_circle.png</option>
+                </select>
+            </div>
+            <input class="form-control" id="address" name="address" type="text" value="" placeholder="address">
+            <input class="form-control" id="phone" name="phone" type="text" value="" placeholder="phone">
+            <input class="form-control" id="website" name="website" type="text" value="" placeholder="website">
+            <input class="form-control" id="email" name="email" type="text" value="" placeholder="email">
+            <div class="btn-group">
+                <input class="btn btn-primary btn-sm" id="sm_location" name="sm_location" type="submit" value="Add location">
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+</script>
+
+

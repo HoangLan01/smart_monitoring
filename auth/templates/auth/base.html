@@ -1,0 +1,131 @@
+{% extends 'bootstrap/base.html' %}
+
+{% block title %}
+{% if title %}{{ title }} - Seacon{% else %}Welcome to Auth{% endif %}
+{% endblock %}
+{% block navbar %}
+<nav class="navbar navbar-expand-lg navbar-light" style="background-color: #e3f2fd;">
+    <a class="navbar-brand" href="{{ url_for('auth.index') }}">
+        <img src="{{ url_for('auth.images', pars='auth.png') }}" height="30" class="d-inline-block align-top"
+            alt="">
+        Auth
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+            {% if current_user.is_anonymous %}
+            <li class="nav-item"><a id="login" class="nav-link" href="{{ url_for('auth.login') }}">Login</a></li>
+            <li class="nav-item"><a id="register" class="nav-link" href="{{ url_for('auth.register') }}">Register</a></li>
+            <li class="nav-item"><a id="reset_password_request" class="nav-link"
+                    href="{{ url_for('auth.reset_password_request') }}">Reset Password</a></li>
+            <li class="nav-item"><a id="register" class="nav-link" href="{{ url_for('auth.otp') }}">OTP</a></li>
+            <li class="nav-item"><a id="register" class="nav-link" href="{{ url_for('index') }}">Home Page</a></li>
+            {% else %}
+            
+            <li class="nav-item"><a id="members" class="nav-link" href="{{ url_for('auth.members') }}">Users</a></li>
+            <li class="nav-item"><a id="register" class="nav-link" href="{{ url_for('auth.departments') }}">Departments</a></li>
+            {% if current_user.is_administrator() %}
+            <li class="nav-item"><a id="register" class="nav-link" href="{{ url_for('auth.roles') }}">Roles</a></li>
+            <li class="nav-item"><a id="register" class="nav-link" href="{{ url_for('auth.parameters') }}">System Parameters</a></li>
+            {% endif %}
+            <li class="nav-item">
+                <a id="messages" class="nav-link" href="{{ url_for('auth.messages') }}">Messages
+                    {% set new_messages = current_user.new_messages() %}
+                    <span id="message_count" class="badge badge-pill badge-primary" style="visibility: {% if new_messages %}visible{% else %}hidden {% endif %};">
+                        {{ new_messages }}&nbsp;<i class="fas fa-bell"></i>
+                    </span>
+                </a>
+            </li>
+            <li class="nav-item"><a id="register" class="nav-link" href="{{ url_for('auth.otp') }}">OTP</a></li>
+            <li class="nav-item"><a id="register" class="nav-link" href="{{ url_for('index') }}">Home Page</a></li>
+            <li class="nav-item dropdown user faceid upload change_password">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
+                    {{ current_user.username }}
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="{{ url_for('auth.edit_profile') }}">Profile</a>
+                    <a id="logout" class="dropdown-item" href="{{ url_for('auth.logout') }}">Logout</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ url_for('auth.about') }}">About</a>
+                    <a class="dropdown-item" href="{{ url_for('auth.change_password') }}">Change password</a>
+                </div>
+            </li>
+            {% endif %}
+        </ul>
+        <form class="form-inline my-2 my-lg-0" action="{{ url_for('auth.index')}}">
+            <input id="querystring" name="querystring" class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+        </form>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 20px;">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        {% if category != 'message' %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% else %}
+            <div class="alert alert-info">{{ message }}</div>
+        {% endif %}
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    {# application content needs to be provided in the app_content block #}
+    {% block app_content %}{% endblock %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+    // window.onload = function () {
+    //     $("#{{request.endpoint}}").parent().addClass("active");
+    //     $(".{{request.endpoint}}").addClass("active");
+    // }
+    function set_message_count(n) {
+        $('#message_count').text(n);
+        $('#message_count').css('visibility', n ? 'visible' : 'hidden');
+    }
+    {% if current_user.is_authenticated and current_user.confirmed %}
+    $(function () {
+        var since = 0;
+        setInterval(function () {
+            $.ajax('{{ url_for('auth.index') }}?since=' + since).done(
+                function (notifications) {
+                    for (var i = 0; i < notifications.length; i++) {
+                        if (notifications[i].name == 'unread_message_count') {
+                            set_message_count(notifications[i].data);
+                        } else {
+                            // console.log(">> update name: "+notifications[i].name);    
+                        }
+                        since = notifications[i].timestamp;
+                    }
+                    // console.log("I am from done function");
+                    // console.log(notifications);
+                }
+            ).fail(function () {
+                // console.log("I am from fail function.");
+            }).always(function () {
+                // console.log("I am from always function");
+            });
+        }, 15000);
+    });
+    {% endif %}
+
+
+</script>
+{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="shortcut icon" href="{{ url_for('auth.images', pars='favicon.ico') }}" type="image/x-icon">
+<link rel="icon" href="{{ url_for('auth.images', pars='favicon.ico') }}" type="image/x-icon">
+{% endblock %}

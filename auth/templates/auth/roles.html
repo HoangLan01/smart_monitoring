@@ -1,0 +1,96 @@
+{% extends "auth/base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block title %}
+{% if title %}{{ title }} - OSB Timas{% else %}Welcome to OSB Temas{% endif %}
+{% endblock %}
+{% block content %}
+<div class="container-fluid" style="padding-top: 20px;">
+    <div class="row">
+        <div class="col-sm-12" style="text-align: center;color: blue;">
+            <h5>{% if type %}{{ type }}{% endif %}</h5>
+        </div>
+        <div class="col-sm-1"></div>
+        <div class="col-sm-10">
+            <div class="col-md-12 text-center">
+                <img id='loadingImg' class="center-block mx-auto" style='display:none;'
+                    src="{{ url_for('static', filename='images/loadingImg.gif') }}">
+            </div>
+            <div class="col-md-12">
+                <div class="container" style="padding-top: 5px;">
+                    {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-info" role="alert">{{ message }}</div>
+                    {% endfor %}
+                    {% endif %}
+                    {% endwith %}
+                    {# application content needs to be provided in the app_content block #}
+                    {% block app_content %}{% endblock %}
+                </div>
+            </div>
+            <div class="col-md-12">
+                
+                <table class="table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Role Name</th>
+                        <th>LEVEL_0</th>
+                        <th>LEVEL_1</th>
+                        <th>LEVEL_2</th>
+                        <th>LEVEL_3</th>
+                        <th>ADMIN</th>
+                        <th>Members</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                        {% for role in roles %}
+                      <tr>
+                        <td>{{role.id}}</td>
+                        <td>{{role.name}}</td>
+                        <td>
+                            {% if role.has_permission(Permission.FOLLOW) %}
+                            <i class="fa fa-check" style="font-size:24px;color:blue"></i>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if role.has_permission(Permission.COMMENT) %}
+                            <i class="fa fa-check" style="font-size:24px;color:blue"></i>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if role.has_permission(Permission.WRITE) %}
+                            <i class="fa fa-check" style="font-size:24px;color:blue"></i>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if role.has_permission(Permission.MODERATE) %}
+                            <i class="fa fa-check" style="font-size:24px;color:blue"></i>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if role.has_permission(Permission.ADMIN) %}
+                            <i class="fa fa-check" style="font-size:24px;color:blue"></i>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="row">
+                                {% for member in role.users %}
+                                    {% include 'auth/_member_s.html' %}
+                                {% endfor %}
+                            </div>
+                        </td>
+                        
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                
+                
+            </div>
+            <div id='events'></div>
+        </div>
+        <div class="col-sm-1"></div>
+    </div>
+</div>
+{% endblock %}

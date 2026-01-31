@@ -1,0 +1,141 @@
+{% extends "cam/base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+{% include '_buttons.html' %}
+<div class="row">
+    <div class="col-md-12">
+        <h4>
+            {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+        </h4>
+    </div>
+    <div class="col-md-12">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>infor</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span style="display: block;">
+                            <a href="{{ back_url }}">&larr;<i class="fa fa-step-backward" style="font-size:24px;color:blue"></i></a>
+                        </span>
+                        <span style="display: block;">{{ o_item.id }}</span>
+                    </td>
+                    <td>
+                        {{ o_item.sc_shipowner.full_name }}:{{ o_item.ship_name }}<br>
+                        imo: {{ o_item.imo }}<br>
+                        mmsi: {{ o_item.mmsi }}
+                    </td>
+                    <td>
+                        {% if o_item.getLastInfor()['status'] == 0 %}
+                        <span style="display: block;">
+                            status: <i class="fa fa-check-circle" style="font-size:24px;color:red"></i><br>
+                        </span>
+                        {% else %}
+                        <span style="display: block;">
+                            status: <i class="fa fa-check-circle" style="font-size:24px;color:blue"></i>
+                        </span>
+                        {% endif %}
+                        {% if o_item.getLastInfor()['gnss_on'] == 0 %}
+                        <span style="display: block;">
+                            GPS: <i class="fa fa-check-circle" style="font-size:24px;color:red"></i><br>
+                        </span>
+                        {% else %}
+                        <span style="display: block;">
+                            GPS: <i class="fa fa-check-circle" style="font-size:24px;color:blue"></i>
+                        </span>
+                        {% endif %}
+                        {% if o_item.getLastInfor()['camera_on'] == 0 %}
+                        <span style="display: block;">
+                            Camera: <i class="fa fa-check-circle" style="font-size:24px;color:red"></i><br>
+                        </span>
+                        {% else %}
+                        <span style="display: block;">
+                            Camera: <i class="fa fa-check-circle" style="font-size:24px;color:blue"></i>
+                        </span>
+                        {% endif %}
+                        <span style="display: block;">
+                            last update time: {{ o_item.getLastInfor()['lastupdate'] }}
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-12">
+        <button 
+    onclick="triggerSOS({{ o_item.id }})"
+    class="btn btn-danger"
+    {% if o_item.sc_soss.filter_by(enable=True).count() == 1 %}disabled{% endif %}>
+    SOS
+        </button>
+    </div>
+    <div class="col-md-12">
+        <div class="row">
+            {% for item in o_item.getLastInfor()['items'] %}
+            {% if item['type'] == 'camera' %}
+            <div class="col-6 col-sm-3">
+                <span style="display: block;">
+                    {{ item['name'] }}:&nbsp; {{ item['date_strftime'] }}
+                </span>
+                <span style="display: block;">
+                    <img loading="lazy" src="{{ url_for('image_img', id=item['id']) }}" width="100%">
+                </span>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-11">
+        <hr>
+        <h5>MAP</h5>
+        <div id="map" style="min-height: 100vh; height: 100%;"></div>
+    </div>
+    <div class="col-1" style="background-color: cadetblue; opacity:0.1;"></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <hr>
+        <p>
+            <a class="nav-link" href="{{ back_url }}"><i class="fa fa-arrow-circle-left"></i></a>
+        </p>
+    </div>
+</div>
+<script>
+    function triggerSOS() {
+        if (confirm('Are you sure you want to trigger an SOS alert? This is for emergencies only.')) {
+            fetch(`/ship/${shipiId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    action: 'trigger_sos',
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('SOS alert triggered successfully!');
+                    location.reload();
+                } else {
+                    alert('Failed to trigger SOS alert.' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to trigger SOS alert due to a server error.');
+            });
+        }
+    }
+</script>
+
+{% endblock %}
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='leaflet/leaflet.css') }}">
+{% endblock %}

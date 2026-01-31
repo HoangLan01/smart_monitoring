@@ -1,0 +1,26 @@
+{% extends "auth/base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+    <div class="col-md-12">
+        {{ wtf.quick_form(form) }}
+    </div>
+    <div class="col-md-12"></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <p>
+            Back to list of Emptys?
+            {% if back_url %}{{ caption }} 
+                <a href="{{ back_url }}">Click to back</a>
+            {% else %}
+                <a href="{{ url_for('sc.emptys') }}">Click to back</a>
+            {% endif %}
+            </p>
+    </div>
+</div>
+
+{% endblock %}

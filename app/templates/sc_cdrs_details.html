@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block app_content %}
+<div class="row">
+    <div class="col-md-12"><h4>
+        {% if caption %}{{ caption }} {% else %}Empty{% endif %}
+    </h4></div>
+    <div class="col-md-12">
+    {% if o_item.sc_boxs.count()> 0 %}
+    Box ID {{o_item.sc_boxs.first().seacom_id}}
+    {% endif %}
+    {% if o_item.sc_contract %}
+    <span style="display: block;">Contract number: <b>{{o_item.sc_contract.code}}</b></span>
+    <span style="display: block;">username: {{o_item.sc_contract.sc_shipowner.scmember.username}} ({{o_item.sc_contract.sc_shipowner.scmember.email}})</span>
+    <hr>
+    {% set contract =o_item.sc_contract %}
+                  {% if contract.sc_shipowner.sc_contracts.count() > 0 %}
+                  <span style="display: block;">Related Contracts List:</span>
+                  <ul class="list-group">
+                  {% for o_item in contract.sc_shipowner.sc_contracts %}
+                  <li class="list-group-item">&nbsp;-&nbsp;{{o_item.code}} <a href="{{ url_for('sc.contract',id=o_item.id) }}">&rarr;</a></li>
+                  {% endfor%}
+                </ul>             
+                  {% endif %}
+
+                  {% if contract.sc_shipowner.sc_ships.count() > 0 %}
+                  <span style="display: block;">Ships List:</span>
+                  <ul class="list-group">
+                  {% for o_item in contract.sc_shipowner.sc_ships %}
+                  <li class="list-group-item">&nbsp;-&nbsp;{{o_item.ship_name}} <a href="{{ url_for('sc.ship',id=o_item.id) }}">&rarr;</a></li>   
+                  {% endfor%}
+                </ul>   
+                  {% endif %}
+    o_item.sc_contract.
+    {% endif %}
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <table class="table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>acc_number</th>
+                <th>call_start</th>
+                <th>call_end</th>
+                <th>duration</th>
+                <th>dest_name</th>
+                <th>dest_number</th>
+                <th>charge_account</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for o_item in o_items %}
+              {% set temp_url = url_for(edit_url, id=o_item.id) %}
+              <tr>
+                <td>{{o_item.id}}</td>
+                <td>{{o_item.acc_number}}</td>
+                <td>{{o_item.call_start}}
+                <td>{{o_item.call_end}}
+                <td>{{o_item.duration}}
+                <td>{{o_item.dest_name}}
+                <td>{{o_item.dest_number}}
+                <td>{{o_item.charge_account}}
+
+
+                </td></a></td>
+               </tr>
+            {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-12">
+          
+      </div>
+        <div class="col-md-12">
+            <nav aria-label="Page navigation example">
+                {{ pagination.links }}
+            </nav>
+        </div>
+</div>
+
+{% endblock %}

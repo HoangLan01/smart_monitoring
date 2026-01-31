@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% import "bootstrap/wtf.html" as wtf %}
+{% import "bootstrap/utils.html" as util %}
+{% block html_attribs %} lang="en"{% endblock %}
+{% block metas %}
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+{% endblock %}
+{% block title %}Face ID{% endblock %}
+{% block styles %}
+{{super()}}
+<link href="{{url_for('static', filename='vxgplayer/vxgplayer.css')}}" rel="stylesheet" />
+<link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+<!--<link rel="stylesheet" href="{{url_for('static', filename='custom.css')}}">-->
+{% endblock %}
+{% block scripts %}
+{{super()}}
+<script type="text/javascript" src="{{url_for('static', filename='vxgplayer/vxgplayer.js')}}"></script>
+<script src="{{url_for('static', filename='vxgplayer/highlight.min.js')}}"></script>
+<!--<script src="{{url_for('static', filename='custom.js')}}"></script>-->
+{% endblock %}
+{% block app_content %}
+<div class="container" style="padding-top:30px; min-height: 800px;">
+    <div class="row">
+        <div class="col-sm-2">
+
+        </div>
+        <div class="col-sm-8">
+            <h2 id="basic_caption"><b>{{user.username}}</b></h2>
+            <div class="row">
+                <div class="col-sm-12" id="basic" style="text-align:center;">
+                    <video class="videostream" autoplay></video>
+                    <p>
+                        <button class="capture-button btn btn-secondary">Capture video</button>
+                        <!--                        <button id="stop-button"  class="btn btn-secondary" style="display: none;">Stop</button>-->
+                        <!-- <button id="screenshot-button" class="btn btn-secondary">Check</button> -->
+                        <input class="btn btn-primary" id="PING" name="PING" type="submit" value="PING">
+                        <input class="btn btn-primary" id="{{ str_cmd }}" name="{{ str_cmd }}" type="submit"
+                            value="{{ str_cmd }}">
+                        <!--                        <button id="cssfilters-apply" class="btn btn-secondary">CSS Filters</button>-->
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <div id="screenshot0" style="text-align:center;">
+                        <img id="screenshot0-img" style="width:100%;">
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div id="screenshot1" style="text-align:center;">
+                        <img id="screenshot1-img" style="width:100%;">
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div id="screenshot2" style="text-align:center;">
+                        <img id="screenshot2-img" style="width:100%;">
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div id="screenshot" style="text-align:center;">
+                        <img id="screenshot-img">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12" id="camera1"></div>
+            </div>
+            <div class="row">
+                <div class="col-sm-4" id="camera2"></div>
+                <div class="col-sm-4" id="camera3"></div>
+                <div class="col-sm-4" id="camera4"></div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <h2>{{user.department.name}}</h2>
+            {% for member in user.department.members %}
+            {% if member.emp_records.count()>0 %}
+            {% if member.emp_records.first().getStatus() %}
+            <div class="float-left">
+                <div>
+                    <a href="{{ url_for('faceid_user_id', user_id=member.id) }}">
+                        <img src="{{ member.avatar(128) }}" width="60" height="60" class="mr-3 mt-3 rounded-circle"
+                            style="width:60px;margin-left:15px;">
+                        <p style="text-align: center;"><b>{{ member.username }}</b></p>
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="float-left" style="opacity: 0.3;">
+                <div>
+                    <a href="{{ url_for('faceid_user_id', user_id=member.id) }}">
+                        <img src="{{ member.avatar(128) }}" width="60" height="60" class="mr-3 mt-3 rounded-circle"
+                            style="width:60px;margin-left:15px;">
+                        <p style="text-align: center;"><b>{{ member.username }}</b></p>
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+            {% else %}
+            <div class="float-left" style="opacity: 0.3;">
+                <div>
+                    <a href="{{ url_for('faceid_user_id', user_id=member.id) }}">
+                        <img src="{{ member.avatar(128) }}" width="60" height="60" class="mr-3 mt-3 rounded-circle"
+                            style="width:60px;margin-left:15px;">
+                        <p style="text-align: center;"><b>{{ member.username }}</b></p>
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    <script>
+        var cmd = 'PING';
+        const video = document.querySelector('#basic video');
+        const captureVideoButton = document.querySelector('#basic .capture-button');
+        const screenshotButton = document.querySelector('#screenshot-button');
+        const img = document.querySelector('#screenshot img');
+        const cssFiltersButton = document.querySelector('#cssfilters-apply');
+
+
+        let localMediaStream;
+        const canvas = document.createElement('canvas');
+        let filterIndex = 0;
+        const filters = [
+            'grayscale',
+            'sepia',
+            'blur',
+            'brightness',
+            'contrast',
+            'hue-rotate',
+            'hue-rotate2',
+            'hue-rotate3',
+            'saturate',
+            'invert',
+            ''
+        ];
+        window.onload = function () {
+            $('#PING').click(function () {
+                cmd = 'PING';
+                checkIn();
+            })
+            $('#IN').click(function () {
+                cmd = 'IN';
+                checkIn();
+            })
+            $('#OUT').click(function () {
+                cmd = 'OUT';
+                checkIn();
+            })
+        }
+
+        function checkIn() {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            // Other browsers will fall back to image/png
+            img.src = canvas.toDataURL();
+            tmp = img.src.split(',')[1]
+            //      tmp = JSON.stringify(tmp);
+            //      tmp = canvas.toDataURL();
+            if (tmp == '') {
+                img.src = '';
+            }
+            console.log(cmd);
+            $.ajax({
+                type: 'post',
+//                url: '/faceid/{{ user.id }}',
+                url: '{{url_for('faceid')}}/{{ user.id }}',
+                data: {
+                    image: tmp,
+                    cmd: cmd
+                },
+                success: function (rs) {
+                    console.log(rs.description);
+                    if (rs.result) {
+                        if (cmd == 'PING') {
+                            $('#screenshot1-img').attr('src', 'data:image/jpg;base64,' + rs.image);
+                            $('#screenshot0-img').attr('src', '');
+                            var basic_caption = document.getElementById('basic_caption');
+                            basic_caption.innerHTML = rs.description;
+                        } else {
+                            var x = document.createElement("IMG");
+                            x.setAttribute('src', 'data:image/jpg;base64,' + rs.image);
+                            x.setAttribute("width", "100%");
+                            x.setAttribute("height", "auto");
+                            x.setAttribute("alt", "Success!");
+                            var basic = document.getElementById('basic');
+                            basic.innerHTML = '';
+                            basic.appendChild(x);
+                            $('#screenshot0-img').attr('src', '');
+                            $('#screenshot1-img').attr('src', '');
+                            $('#screenshot2-img').attr('src', '');
+                            $('#screenshot-img').attr('src', '');
+                            var basic_caption = document.getElementById('basic_caption');
+                            basic_caption.innerHTML = rs.description;
+                        }
+
+                    } else {
+                        var basic_caption = document.getElementById('basic_caption');
+                        var str = '';
+                        str += '<div class="alert alert-warning" role="alert">';
+                        str += rs.description;
+                        str += '</div>';
+                        basic_caption.innerHTML = str;
+                        if (rs.error_code == 1) {
+                            $('#screenshot0-img').attr('src', '');
+                            $('#screenshot1-img').attr('src', '');
+                            $('#screenshot2-img').attr('src', '');
+                        } else if (rs.error_code == 2) {
+                            $('#screenshot0-img').attr('src', 'data:image/jpg;base64,' + rs.image);
+                        } else if (rs.error_code == 3) {
+                            $('#screenshot1-img').attr('src', 'data:image/jpg;base64,' + rs.image);
+                        } else {
+                            $('#screenshot0-img').attr('src', '');
+                            $('#screenshot1-img').attr('src', '');
+                            $('#screenshot2-img').attr('src', '');
+                            $('#screenshot-img').attr('src', '');
+                        }
+                    }
+                },
+                error: function () { console.log('send image fail') }
+            });
+        }
+
+        function handleError(error) {
+            console.error('navigator.getUserMedia error: ', error);
+        }
+        const constraints = { video: true };
+
+        (function () {
+            function handleSuccess(stream) {
+                var w_width = window.innerWidth;
+                var w_height = window.innerHeight;
+                var camwidth = video.offsetWidth - 40;
+                // Math.round(camwidth * 9 / 16)
+                // video.style.cssText = "width: "+camwidth+"px;height: "+Math.round(camwidth * w_width / w_height)+"px;";
+                video.style.cssText = "width: 100%;";
+                img.style.cssText = "width: 100%;";
+                // screenshotButton.disabled = false;
+                localMediaStream = stream;
+                video.srcObject = stream;
+            }
+            captureVideoButton.onclick = function () {
+                navigator.mediaDevices.getUserMedia(constraints).
+                    then(handleSuccess).catch(handleError);
+            }
+        })();
+    </script>
+</div>
+{% endblock %}

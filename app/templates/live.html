@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block scripts %}
+{{super()}}
+<script src="{{url_for('static', filename='js/live.js')}}"></script>
+<script>
+    
+</script>
+{% endblock %}
+{% block content %}
+<div class="container-fluid" style="padding-top: 70px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-md-12">
+                <div class="container" style="padding-top: 5px;">
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-info" role="alert">{{ message }}</div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+                {# application content needs to be provided in the app_content block #}
+                {% block app_content %}{% endblock %}
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-md-12">
+                <h4>Live</h4>
+            </div>
+            {% if current_user.is_authenticated %}
+            {% set topics = [] %}
+            {% for LastInfor in LastInfors %}
+            {% if LastInfor[0] not in topics %}
+                {% set topics = topics.append(LastInfor[0]) %}
+            {% endif %}
+            {% endfor %}
+            {% for topic in topics %}
+                {% if topic in allow_topics %}
+                    {% set mmsis = [] %}
+                    {% for LastInfor in LastInfors %}
+                        {% if LastInfor[0] == topic %}
+                            {% if LastInfor[1] not in mmsis %}
+                                {% set mmsis = mmsis.append(LastInfor[1]) %}
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                    {% for mmsi in mmsis %}
+                    {% set mmsi_path =  topic + '/'+mmsi| string() %}
+                    {% set vessel_name =  '' %}
+                    {% if mmsi in AisInformations %}
+                        {% set vessel_name =  AisInformations[mmsi]['name'] %}
+                    {% endif %}
+                    <div class="col-md-12">
+                        <hr style="border: 1px solid rgb(35, 132, 197);">
+                        <h5><a href="{{ url_for('live', pars = topic ) }}">{{topic}}</a>: mmsi <a href="{{ url_for('live', pars = mmsi_path ) }}">{{mmsi}}</a> <strong>{{vessel_name}}</strong></h5>
+                    </div>
+                    <div class="row" id="camera_liveupdate_{{topic}}_{{mmsi}}">
+                        {% for LastInfor in LastInfors %}
+                            {% if LastInfor[0] == topic and LastInfor[1] == mmsi %}
+                                {% if LastInfor[2]!='gnss' %}
+                                <div class="col-md-6">
+                                    <b>{{LastInfor[2]}}</b><br>
+                                    <img src="{{ url_for('image_img', id = LastInfor[3] ) }}" width="100%" style="width:100%;margin-left: 0px;">
+                                </div>
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            {% endfor %}
+            {% endif %}
+            <div class="col-md-12">
+                <textarea id="live_update" style="display: none;">{{ url_for('live_update') }}</textarea>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <h5>MAP</h5>
+            <div id="map" style="min-height: 100vh; height: 100%;"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="stylesheet" href="{{url_for('static', filename='leaflet/leaflet.css')}}">
+{% endblock %}
+
